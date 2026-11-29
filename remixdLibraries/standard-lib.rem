@@ -128,12 +128,12 @@ Return either the last statement value or whatever is returned from 'block'.
 A sequence here is a list, range, map, string, block or sequence object.
 =-
 for each #item in 'sequence' ['block'] :
-	'pos' : iterator from 'sequence'
+	'iterator' : iterator from 'sequence'
 	'last' : null
 	do
-		if (end 'pos')
+		if (end 'iterator')
 			return 'last'
-		#item : next 'pos'
+		#item : next 'iterator'
 		- A return in the 'block' following breaks out of the loop, with its result.
 		'last' : do 'block'
 		redo

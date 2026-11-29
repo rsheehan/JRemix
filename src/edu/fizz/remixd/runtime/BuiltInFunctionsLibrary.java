@@ -495,16 +495,16 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         public NextFunction() {
             super(
                     List.of("next ⫾"),
-                    List.of("position"),
+                    List.of("iterator"),
                     List.of(false),
                     false,
-                    "Extract the next value from 'position' and move on."
+                    "Extract the next value from the 'iterator' and move on."
             );
         }
 
         @Override
         public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
-            Iterator<?> iterator = (Iterator<?>)context.retrieve("position", false);
+            Iterator<?> iterator = (Iterator<?>)context.retrieve("iterator", false);
             return iterator.next();
         }
     }
@@ -515,16 +515,16 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         public EndFunction() {
             super(
                     Arrays.asList("⫾ at end", "end ⫾"),
-                    List.of("position"),
+                    List.of("iterator"),
                     List.of(false),
                     false,
-                    "True if 'position' iterator is at the end."
+                    "True if 'iterator' is at the end."
             );
         }
 
         @Override
         public Boolean execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
-            Iterator<?> iterator = (Iterator<?>)context.retrieve("position", false);
+            Iterator<?> iterator = (Iterator<?>)context.retrieve("iterator", false);
             return !iterator.hasNext();
         }
     }

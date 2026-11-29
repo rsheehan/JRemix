@@ -28,7 +28,7 @@ public class Runtime {
         } catch (InterruptedException exception) {
             System.err.println("Interrupted while running program.");
         } catch (VarNotFoundException | FunctionNotFoundException | ClassCastException exception) {
-            System.err.println(" in running program.");
+            System.err.printf("%s in running program.%n", exception);
         }
         return result;
     }
