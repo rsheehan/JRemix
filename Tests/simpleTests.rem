@@ -3,7 +3,7 @@
 simple function :
 	1
 
-function 'param' :
+function ordinary 'param' :
 	'param'
 
 function var #param :
@@ -15,7 +15,7 @@ test {
 	… expected 1
 
 	"Function returns parameter"
-		function 2
+		function ordinary 2
 	… expected 2
 
 	"Function returns value of var parameter"

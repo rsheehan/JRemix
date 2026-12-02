@@ -16,11 +16,7 @@ public abstract class Function {
     protected List<Boolean> blockParameters;
     protected boolean transparent = false;
 
-    public String getFunctionComment() {
-        return functionComment;
-    }
-
-    protected String functionComment;
+    protected final String functionComment;
 
     public Function(List<String> names, List<String> parameters, List<Boolean> blockParams, boolean transparent, String comment) {
         functionNames = names;
@@ -37,6 +33,7 @@ public abstract class Function {
         functionNames = names;
         formalParameters = parameters;
         blockParameters = blockParams;
+        functionComment = null;
     }
 
     /**
