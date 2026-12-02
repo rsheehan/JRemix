@@ -51,7 +51,7 @@ public class UsingLibBlock implements Expression { //extends Block {
         return usingBlock.block;
     }
 
-    private String libIdString(Expression libraryExpression) {
+    public static String libIdString(Expression libraryExpression) {
         if (libraryExpression instanceof NamedExpression namedExpression)
             return namedExpression.getLibIDName();
         return null;

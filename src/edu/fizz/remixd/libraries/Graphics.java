@@ -570,7 +570,8 @@ public class Graphics extends LibraryExpression {
                     animation.evaluate(null); // uses the block context
                 } catch (ReturnException | InterruptedException | VarNotFoundException | FunctionNotFoundException ex) {
                     System.err.println("Problem animating");
-                    throw new RuntimeException(ex);
+                    System.err.println(ex);
+                    stopAnimation();
                 }
                 try {
                     if ((Boolean)condition.evaluate(null)) { // see above

@@ -27,7 +27,8 @@ public class Runtime {
             System.err.println("ReturnException caught in program.");
         } catch (InterruptedException exception) {
             System.err.println("Interrupted while running program.");
-        } catch (VarNotFoundException | FunctionNotFoundException | ClassCastException exception) {
+        } catch (VarNotFoundException | FunctionNotFoundException | RuntimeException exception) {
+            // RuntimeException is super of ClassCastException
             System.err.printf("%s in running program.%n", exception);
         }
         return result;
@@ -41,7 +42,7 @@ public class Runtime {
     }
 
     public static void showErrorMessage(String message) {
-        System.err.print(message);
+        System.err.println(message);
     }
 
 }

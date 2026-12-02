@@ -45,33 +45,46 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
         The current library could be the baseLibrary, or the programLibrary
          */
         int n = ctx.getChildCount();
-        for (int i = 0; i < n; i++) {
-            ParseTree node = ctx.getChild(i);
-            if (node instanceof RemixdParser.StatementContext) {
-                Expression statement = (Expression)visit(node);
-                if (statement != null) {// can be blank statements
-                    programLibrary.block.addStatement(statement);
-                    checkForUnusedValue(statement, i < n - 2);
+        try {
+            for (int i = 0; i < n; i++) {
+                ParseTree node = ctx.getChild(i);
+                if (node instanceof RemixdParser.StatementContext) {
+                    Expression statement = (Expression)visit(node);
+                    if (statement != null) {// can be blank statements
+                        programLibrary.block.addStatement(statement);
+                        checkForUnusedValue(statement, i < n - 2);
+                    }
+                } else if (node instanceof RemixdParser.SetConstantContext) {
+                    ConstantAssignmentStatement constantAssignment = (ConstantAssignmentStatement) visit(node);
+                    constantAssignment.setLibraryStoredIn(programLibrary);
+                    programLibrary.block.addStatement(constantAssignment);
+                } else if (node instanceof RemixdParser.FunctionDefinitionContext) {
+                    RemixdFunction function = (RemixdFunction) visit(node);
+                    programLibrary.addFunction(function);
+                } else if (node instanceof RemixdParser.UsingStatementContext) {
+                    UsingLibBlock usingLibBlock = (UsingLibBlock)visit(node);
+                    programLibrary.block.addStatement(usingLibBlock);
+                } else if (node instanceof RemixdParser.LibraryContext) {
+                    LibraryExpression libraryExpression = (LibraryExpression) visit(node);
+                    programLibrary.block.addStatement(libraryExpression);
+                    LibrariesAndCompletions.addLibrary(libraryExpression);
+                } else if (node instanceof RemixdParser.LibAssignmentContext) {
+                    AssignmentStatement assignmentStatement = (AssignmentStatement) visit(node);
+                    if (assignmentStatement instanceof ConstantAssignmentStatement constantAssignmentStatement)
+                        constantAssignmentStatement.setLibraryStoredIn(programLibrary);
+                    programLibrary.block.addStatement(assignmentStatement);
                 }
-            } else if (node instanceof RemixdParser.SetConstantContext) {
-                ConstantAssignmentStatement constantAssignment = (ConstantAssignmentStatement) visit(node);
-                constantAssignment.setLibraryStoredIn(programLibrary);
-                programLibrary.block.addStatement(constantAssignment);
-            } else if (node instanceof RemixdParser.FunctionDefinitionContext) {
-                RemixdFunction function = (RemixdFunction) visit(node);
-                programLibrary.addFunction(function);
-            } else if (node instanceof RemixdParser.UsingStatementContext) {
-                UsingLibBlock usingLibBlock = (UsingLibBlock)visit(node);
-                programLibrary.block.addStatement(usingLibBlock);
-            } else if (node instanceof RemixdParser.LibraryContext) {
-                LibraryExpression libraryExpression = (LibraryExpression) visit(node);
-                programLibrary.block.addStatement(libraryExpression);
-            } else if (node instanceof RemixdParser.LibAssignmentContext) {
-                AssignmentStatement assignmentStatement = (AssignmentStatement) visit(node);
-                if (assignmentStatement instanceof ConstantAssignmentStatement constantAssignmentStatement)
-                    constantAssignmentStatement.setLibraryStoredIn(programLibrary);
-                programLibrary.block.addStatement(assignmentStatement);
             }
+            LibrariesAndCompletions.addLibrary(programLibrary);
+        } catch (StandardFunctionRedefinedException e) {
+            String libName = e.getNewLibName();
+            if (libName.isEmpty()) {
+                libName = fileName;
+            }
+            System.err.printf("Function \"%s\" in \"%s\" line %d ", e.getFuncName(), libName, e.getLineNumber());
+            System.err.println("matches a function in the standard-lib.");
+            System.err.println("Currently THIS IS NOT ALLOWED.");
+            throw new RuntimeException(e);
         }
         return programLibrary;
     }
@@ -207,6 +220,8 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
     /** functionComment? functionSignature COLON COLON? EOL? blockOfStatements */
     @Override
     public RemixdFunction visitFunctionDefinition(RemixdParser.FunctionDefinitionContext ctx) {
+        int start = ctx.start.getLine() - 1;
+        int finish = ctx.stop.getLine() - 1;
         int colonPosition = 2;
         String funcComment = null;
         if (ctx.getChild(0) instanceof RemixdParser.FunctionCommentContext) {
@@ -227,7 +242,9 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
                 funcSig.getParameters(),
                 funcSig.getBlockParams(),
                 transparent,
-                funcComment
+                funcComment,
+                start,
+                finish
         );
     }
 

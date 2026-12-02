@@ -3,6 +3,7 @@ package edu.fizz.remixd.editor;
 import edu.fizz.remixd.EvalVisitorForEditor;
 import edu.fizz.remixd.runtime.LibrariesAndCompletions;
 import edu.fizz.remixd.runtime.LibraryExpression;
+import edu.fizz.remixd.runtime.StandardFunctionRedefinedException;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.fife.ui.rsyntaxtextarea.*;
 import org.fife.ui.rtextarea.SearchContext;
@@ -237,6 +238,8 @@ public class RemixdTextArea extends RSyntaxTextArea {
             LibrariesAndCompletions.addLibrary(programLib);
             /* the visit above fills in addedLibraries in LibrariesAndCompletions
             this the result program is added as well. */
+        } catch (StandardFunctionRedefinedException e) {
+            // ignore for completions
         } finally {
             RemixdCompletions.setCompleting(false);
         }

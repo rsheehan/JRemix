@@ -68,12 +68,35 @@ public class LibrariesAndCompletions {
     If doing completions in the REPL this can have the same information
     in different libraries.
      */
-    public static void addLibrary(LibraryExpression libraryExpression) {
+    public static void addLibrary(LibraryExpression libraryExpression) throws StandardFunctionRedefinedException {
         int index = addedLibraries.indexOf(libraryExpression);
         if (index >= 0) { // already exists just add active lines
             LibraryExpression existingLibrary = addedLibraries.get(index);
-            existingLibrary.addToValidLines (libraryExpression.getActiveLines().getFirst());
+            existingLibrary.addToValidLines(libraryExpression.getActiveLines().getFirst());
         } else {
+            for (Function function : libraryExpression.getFunctionTable().values()) {
+                for (String name : function.getAllNames()) {
+                    for (LibraryExpression lib : addedLibraries) {
+                        if (lib.getJavaFileName().equals(libraryExpression.getJavaFileName()))
+                            continue;
+                        LinkedHashMap libFunctionTable = lib.getFunctionTable();
+                        if (libFunctionTable.containsKey(name)) {
+                            String thisLibName = libraryExpression.getLibName();
+                            if (lib.getLibName().contains(standardLib)) {
+                                throw new StandardFunctionRedefinedException(name, thisLibName, function.getStartLine());
+                            }
+                            if (thisLibName.isEmpty())
+                                thisLibName = "untitled block";
+                            System.err.printf("Warning: Function \"%s\" from library \"%s\" line: ", name, thisLibName);
+                            if (function.getStartLine() == -1)
+                                System.err.print("unknown ");
+                            else
+                                System.err.printf("%d ", function.getStartLine());
+                            System.err.printf("redefines function in \"%s\"%n", lib);
+                        }
+                    }
+                }
+            }
             addedLibraries.add(libraryExpression);
         }
     }

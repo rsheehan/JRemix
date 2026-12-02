@@ -30,3 +30,8 @@ library
 			print ME : ; all methods are added to global method table
 				"OV1 + OV2 = ", 'OV1' plus 'OV2' ↲
 
+	=
+	Remove to run successfully
+	
+	add 'x' to 'y' :
+		'x' × 'y'

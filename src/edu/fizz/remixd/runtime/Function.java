@@ -39,6 +39,14 @@ public abstract class Function {
         blockParameters = blockParams;
     }
 
+    /**
+     * Get the start line of the function.
+     * @return -1 indicates this was a Java function
+     */
+    public int getStartLine() {
+        return -1;
+    }
+
     /** Returns the first function name. */
     public String getFirstName() {
         return functionNames.getFirst();

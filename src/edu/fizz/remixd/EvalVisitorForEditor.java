@@ -84,8 +84,13 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
                 LibraryExpression libraryExpression = (LibraryExpression) visit(node);
                 programLibrary.block.addStatement(libraryExpression);
                 // so program and its visible libraries can be used for completions
-                if (addIdentifierStack.peek())
-                    LibrariesAndCompletions.addLibrary(libraryExpression);
+                if (addIdentifierStack.peek()) {
+                    try {
+                        LibrariesAndCompletions.addLibrary(libraryExpression);
+                    } catch (StandardFunctionRedefinedException e) {
+                        // ignore for completions
+                    }
+                }
 
             // libAssignment
             } else if (node instanceof RemixdParser.LibAssignmentContext) {

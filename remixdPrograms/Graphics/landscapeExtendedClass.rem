@@ -7,29 +7,25 @@ prepare 'the window'
 'the cloud layer' : 'the window' next layer
 'the front layer' : 'the window' next layer
 	
-add the sun on 'the back layer'
-add the mountains on 'the back layer'
-add the sea on 'the back layer'
-add the islands on 'the front layer'
+place the sun in 'the back layer'
+place the mountains in 'the back layer'
+place the sea in 'the back layer'
+place the islands in 'the front layer'
 
-'user cloud' : user controlled cloud
-add 'user cloud' to 'the cloud layer' layer
+'user cloud' : a user controlled cloud
+place cloud 'user cloud' in layer 'the cloud layer'
 
 when mouse pressed in 'the window' use 'position'
-	animate 'user cloud' towards ('position'{1})
+	animate 'user cloud' towards ('position'{1}) in 'the window'
 
 'the clouds' : 10 clouds
-for each 'cloud' in 'the clouds'
-	add 'cloud' to 'the cloud layer' layer
-animate 'the clouds' in 'the window'
+place all clouds from 'the clouds' in layer 'the cloud layer'
+animate clouds 'the clouds' in 'the window' window
 
 -============================================================================-
 
 using graphics
 	
-	LEFT : false
-	RIGHT : true
-
 	=-
 	Sets up and fills in the graphics 'window'.
 	=-
@@ -37,28 +33,32 @@ using graphics
 		#window : a graphics window
 		#window colour SKY-BLUE
 
-	add the sun on 'the layer' :
+	place the sun in 'the layer' :
 		'sun' : a YELLOW circle of radius 40 at {800, 100}
 		place 'sun' in 'the layer'
 		
-	add the mountains on 'the layer' :
+	place the mountains in 'the layer' :
 		repeat 20 times
 			'mountain' : a DARK-GREY mountain with BLACK edges
 											… of height 300 based at 600
 			place 'mountain' in 'the layer'
 			
-	add the sea on 'the layer' :
+	place the sea in 'the layer' :
 		'sea' : a DARK-BLUE box of STD-WIDTH x 200 at {
 			STD-WIDTH ÷ 2
 			STD-HEIGHT - 100
 		}
 		place 'sea' in 'the layer'
 		
-	add the islands on 'the layer' :
+	place the islands in 'the layer' :
 		for each 'location' from 650 to 680 in steps of 3
 			'island' : a GREY mountain with WHITE edges
 				… of height 250 based at 'location'
 			place 'island' in 'the layer'
+			
+	place all clouds from 'the clouds' in layer 'the cloud layer' :
+		for each 'cloud' in 'the clouds'
+			place cloud 'cloud' in layer 'the cloud layer'
 			
 	=
 	A mountain is an isosceles triangle.
@@ -82,7 +82,7 @@ using graphics
 			a cloud
 		… 'n' times
 		
-	animate 'the clouds' in 'the window' :
+	animate clouds 'the clouds' in 'the window' window :
 		animate 'the window' 300 times at 30 ticks per second
 			for each 'cloud' in 'the clouds'
 				move 'cloud'
@@ -155,7 +155,7 @@ using graphics
 			=-
 			Add the cloud 'OBJECT' to 'the layer'.
 			=-
-			add ME to 'the layer' layer :
+			place cloud ME in layer 'the layer' :
 				place (MY parts) in 'the layer'
 				
 			=-
@@ -171,23 +171,34 @@ using graphics
 					for each 'part' in (MY parts)
 						change 'part' x-pos by -(STD-WIDTH + 'size')
 
+	LEFT : false
+	RIGHT : true
 	=
 	A user controlled cloud is a specialised cloud which reacts
 	to mouse presses.
 	=
-	user controlled cloud :
+	a user controlled cloud :
+		
 		'cloud' : a cloud
 		'start' : ('cloud' line) start
 		'finish' : ('cloud' line) finish
+		
+		- extending the object
 
 		extend 'cloud'
+		
+			- more fields
+			
+			'type' : "User Controlled"
 			'position' : average of { 'start'{1}, 'finish'{1} }
-				
+			
+			- more methods
+			
 			=-
 			Move the user controlled cloud 'OBJECT' in the 'direction'.
 			LEFT is false. RIGHT is true.
 			=-
-			move ME 'direction' :
+			move ME towards 'direction' :
 				if ('direction')
 					'move' : 1
 					increment 'position'
@@ -201,13 +212,14 @@ using graphics
 			Start animating the user controlled cloud 'OBJECT' towards the 'x-pos' position.
 			The animation stops when the cloud reaches the position.
 			=-
-			animate ME towards 'x-pos' :
+			animate ME towards 'x-pos' in 'the window' :
 				exclusive 'move to mouse' at 60 ticks per second … 
 				
 					if ('position' < 'x-pos')
-						move ME RIGHT
+						move ME towards RIGHT
 					… otherwise 
-						move ME LEFT
+						move ME towards LEFT
+					update 'the window'
 						
 				… until ['position' close to 'x-pos']
 			

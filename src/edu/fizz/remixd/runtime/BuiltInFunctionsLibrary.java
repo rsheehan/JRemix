@@ -115,7 +115,8 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
                  */
             } catch (Exception e) {
                 System.err.println("Exception: " + e);
-                return null;
+                throw(new RuntimeException("Unable to load library."));
+//                return null;
             }
             /*
             The included file must now evaluate to a library.

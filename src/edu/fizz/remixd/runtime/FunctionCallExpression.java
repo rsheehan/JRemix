@@ -201,7 +201,7 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
         } catch (ClassCastException e) {
             Runtime.showErrorPosition(fileName, lineNumber, lineOffset);
             Runtime.showErrorMessage("Parameter error calling \"" + this + "\"");
-            throw (e);
+            throw new VarNotFoundException();
         }
         if (result == null)
             result = RemixdNull.value();

@@ -52,6 +52,10 @@ public class LibraryExpression implements Expression {
         return remixFileName;
     }
 
+    public String getJavaFileName() {
+        return javaFileName;
+    }
+
     public String getLibName() {
         if (!libName.isEmpty()) { // currently only used by the REPL library expression
             return libName;

@@ -80,7 +80,11 @@ public class RemixdPrepareRun {
         Stack<LibraryExpression> libsFromRun = REPLContext.getLibraryStack();
         for (LibraryExpression lib : libsFromRun) {
             lib.setActiveLines(LibraryExpression.ALLLINES);
-            LibrariesAndCompletions.addLibrary(lib);
+            try {
+                LibrariesAndCompletions.addLibrary(lib);
+            } catch (StandardFunctionRedefinedException e) {
+                // I think I can ignore this. The program has successfully run.
+            }
         }
         return result;
     }

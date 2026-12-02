@@ -16,6 +16,8 @@ public class FunctionInUsing extends RemixdFunction {
     public FunctionInUsing(RemixdFunction function, Map<Expression, LibraryExpression> librariesToUse) {
         super(function.functionNames, function.codeBlock, function.formalParameters, function.blockParameters, function.transparent, function.functionComment);
         this.librariesToUse = librariesToUse;
+        this.startLine = function.startLine;
+        this.finishLine = function.finishLine;
     }
 
     // Unfortunately in order to maintain out of order execution of functions
@@ -37,6 +39,9 @@ public class FunctionInUsing extends RemixdFunction {
                     System.err.printf("Library %s not created yet.%n", libraryExp);
                     return null;
                 }
+                String libID = UsingLibBlock.libIdString(libraryExp);
+                Runtime.loadedLibraries.put(libID, library); // so when the lib block is called we don't get the same
+                // error from both calling a function in using block and executing statements in the using block
                 librariesToUse.put(libraryExp, library);
             }
             context.pushLibrary(library);
