@@ -1,0 +1,12 @@
+setup 'turtle'
+repeat 4 times …
+	move 'turtle' 200 steps
+	turn 'turtle' 90 degree
+
+using graphics, from "turtle2"
+	
+	setup #turtle :
+		'window' : a graphics window
+		'space' : a turtle space in 'window'
+		#turtle : a turtle in 'space'
+		#turtle speed 10

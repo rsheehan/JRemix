@@ -471,17 +471,31 @@ library "edu.fizz.remixd.libraries.Graphics"
 	The Java animation function is
 	animate at 'n' ticks per second [Animation-block] until [Condition-block]
 	=======================================================================
+	
+	=-
+	
+	=-
+	animate at 'n' tick/ticks per second ['animation'] until ['condition'] :
+		animate at 'n' ticks per second 'animation' until 'condition' then null ; Java
 
 	=-
-	Animate 'block' in 'the window' at 'n' ticks per second.
+	Animate 'block' in 'the window' 'number' times at 'n' ticks per second.
 	=-
-	animate 'the window' 'number' times at 'n' ticks per second ['block'] :
+	animate 'the window' 'number' times at 'n' tick/ticks per second ['block'] :
+		animate 'the window' 'number' times at 'n' ticks per second 'block' then null
+		
+	=-
+	Animate 'block' in 'the window' 'number' times at 'n' ticks per second
+	then execute 'following' block.
+	=-
+	animate 'the window' 'number' times at 'n' tick/ticks per second ['animation']
+			… then ['following']:
 		animate at 'n' ticks per second
-			do 'block'
+			do 'animation'
 			update 'the window'
 			decrement 'number'
-		… until ['number' < 1]
-
+		… until ['number' < 1] then 'following' ; Java
+		
 	=-
 	Tries to animate the 'action' at 'n' ticks per second, stopping when 'completed'.
 	Only allows one such animation at a time based on the 'busy' variable.
@@ -497,5 +511,6 @@ library "edu.fizz.remixd.libraries.Graphics"
 			if 'completed'
 				#busy : false
 			not #busy
+		… then null
 
 -==================================================================================================-

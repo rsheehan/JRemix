@@ -508,12 +508,12 @@ public class Graphics extends LibraryExpression {
 
         public AnimateFunction() {
             super(
-                    List.of("animate at ⫾ ticks per second ⫾ until ⫾", "animate at ⫾ tick per second ⫾ until ⫾"),
-                    List.of("rate", "animation", "condition"),
-                    List.of(false, true, true),
+                    List.of("animate at ⫾ ticks per second ⫾ until ⫾ then ⫾", "animate at ⫾ tick per second ⫾ until ⫾ then ⫾"),
+                    List.of("rate", "animation", "condition", "following"),
+                    List.of(false, true, true, true),
                     false,
                     "Animate the 'animation' 'rate' times per second,\n" +
-                    "stopping when 'condition' is true."
+                            "stopping when 'condition' is true, then execute 'following'."
             );
         }
 
@@ -522,7 +522,8 @@ public class Graphics extends LibraryExpression {
             double rate = ((Number) context.retrieve("rate", false)).doubleValue();
             Block animation = (Block) context.retrieve("animation", false);
             Block condition = (Block) context.retrieve("condition", false);
-            AnimationBlock animationBlock = new AnimationBlock(animation, condition);
+            Object following = context.retrieve("following", false);
+            AnimationBlock animationBlock = new AnimationBlock(animation, condition, following);
             animationTimer = new Timer((int)(1000/rate), animationBlock);
             animationBlock.setAnimationTimer(animationTimer);
             animationTimer.start();
@@ -535,12 +536,17 @@ public class Graphics extends LibraryExpression {
 
             private final Block animation;
             private final Block condition;
+            private final Block following;
             private Timer animationTimer;
             private boolean stopped = false;
 
-            AnimationBlock( Block animationBlock, Block conditionBlock) {
+            AnimationBlock(Block animationBlock, Block conditionBlock, Object followingBlock) {
                 animation = animationBlock;
                 condition = conditionBlock;
+                if (followingBlock instanceof Block followBlock)
+                    following = followBlock;
+                else
+                    following = null;
             }
 
             public boolean isStopped() {
@@ -572,14 +578,18 @@ public class Graphics extends LibraryExpression {
                     System.err.println("Problem animating");
                     System.err.println(ex);
                     stopAnimation();
+                    return;
                 }
                 try {
+
                     if ((Boolean)condition.evaluate(null)) { // see above
                         stopAnimation();
+                        if (following != null) {
+                            following.evaluate(null);
+                        }
                     }
                 } catch (ReturnException | InterruptedException | VarNotFoundException | FunctionNotFoundException ex) {
                     System.err.println("Problem evaluating animation stop");
-                    throw new RuntimeException(ex);
                 }
             }
         }

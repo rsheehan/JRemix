@@ -678,8 +678,8 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
             Object value = context.retrieve("function block", false);
             if (value instanceof Block block) {
-                if (block.statements.size() > 0) {
-                    Expression expression = block.statements.get(0);
+                if (!block.statements.isEmpty()) {
+                    Expression expression = block.statements.getFirst();
                     if (expression instanceof FunctionCallExpression functionCall) {
                         Function function = functionCall.getFunction(context);
                         if (function instanceof RemixdFunction remixdFunction) {
