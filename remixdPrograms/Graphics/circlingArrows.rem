@@ -5,6 +5,9 @@ Rotating arrows
 using graphics
 	'the window' : a graphics window
 	'the animation layer' : 'the window' next layer
+	'the arrows' : 36 arrows
+	place 'the arrows' in 'the animation layer'
+	animate 'the arrows' in 'the window'
 
 	'n' arrows :
 		'arrows' : { }
@@ -23,14 +26,14 @@ using graphics
 			{ 0,-2 }
 			{ 2, 2 }
 		}
-		'arrow' colour (random colour)
+		'arrow' colour : random colour
 		return 'arrow'
 
 	position 'the arrow' at 'angle' :
 		'x' : CENTRE-X + 200 × cosine 'angle'
 		'y' : CENTRE-Y - 200 × sine 'angle'
-		'the arrow' position { 'x', 'y' }
-		'the arrow' heading (-'angle')
+		'the arrow' position : { 'x', 'y' }
+		'the arrow' heading : -'angle'
 
 	animate 'arrows' in 'the window' :
 		animate 'the window' 180 times at 30 ticks per second
@@ -38,8 +41,4 @@ using graphics
 				'angle' : -('arrow' heading)
 				add (2 degrees as radians) to 'angle'
 				position 'arrow' at 'angle'
-				
--------------------------------
-'the arrows' : 36 arrows
-place 'the arrows' in 'the animation layer'
-animate 'the arrows' in 'the window'
+
