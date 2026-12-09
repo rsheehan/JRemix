@@ -10,8 +10,8 @@ import java.awt.event.*;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class GraphicsPanel extends JPanel {
     public static final int IMAGE_SCALE = 2;
@@ -20,8 +20,8 @@ public class GraphicsPanel extends JPanel {
     private GraphicsLayerImage baseLayer;
     private final InputMap inputMap;
     private final ActionMap actionMap;
-    List<DrawObject> drawObjects = new ArrayList<>();
-    List<DrawObject> nextDrawObjects = new ArrayList<>();
+    List<DrawObject> drawObjects = new CopyOnWriteArrayList<>();
+    List<DrawObject> nextDrawObjects = new CopyOnWriteArrayList<>();
 
     public GraphicsPanel(Dimension size) {
         super();
@@ -70,16 +70,20 @@ public class GraphicsPanel extends JPanel {
                 position.clear();
                 position.add(e.getX());
                 position.add(e.getY());
-                try {
-                    action.evaluate(null);
-                } catch (ReturnException | InterruptedException | VarNotFoundException | FunctionNotFoundException ex) {
-                    throw new RuntimeException(ex);
-                }
+                // run this is a separate thread
+                new Thread(() -> {
+                    try {
+                        action.evaluate(null);
+                    } catch (ReturnException | InterruptedException | VarNotFoundException |
+                             FunctionNotFoundException ex) {
+                        throw new RuntimeException(ex);
+                    }
+                }).start();
             }
         });
     }
 
-    public void doActionOnMouseDown(RemixdList position, Block action) {
+    public void doActionOnMouseDown(RemixdList position, Block action)  {
         addMouseListener(new MouseInputAdapter() {
 
             @Override
@@ -87,22 +91,26 @@ public class GraphicsPanel extends JPanel {
                 position.clear();
                 position.add(e.getX());
                 position.add(e.getY());
-                try {
-                    action.evaluate(null);
-                } catch (ReturnException | InterruptedException | VarNotFoundException | FunctionNotFoundException ex) {
-                    throw new RuntimeException(ex);
-                }
+                // run this is a separate thread
+                new Thread(() -> {
+                    try {
+                        action.evaluate(null);
+                    } catch (InterruptedException | VarNotFoundException |
+                             FunctionNotFoundException ex) {
+                        System.err.println("Exception in mouse down handler: " + ex);
+                    } catch (ReturnException _) {}
+                }).start();
             }
         });
     }
 
     void removeShapes() {
-        nextDrawObjects = new ArrayList<>();
+        nextDrawObjects.clear();
     }
 
     void exchangeShapesAndRepaint() {
         drawObjects = nextDrawObjects;
-        nextDrawObjects = new ArrayList<>();
+        nextDrawObjects = new CopyOnWriteArrayList<>();
         repaint();
     }
 

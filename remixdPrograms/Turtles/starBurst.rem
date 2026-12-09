@@ -4,6 +4,7 @@ using graphics, turtle
 	
 	star explosion in 'space' :
 		'40 turtles' : a group of 40 turtles
+		'40 turtles' transient true
 		'point' : random point inside MAXRAY from boundary
 		'angle' : 0
 		
@@ -13,9 +14,9 @@ using graphics, turtle
 			'turtle' position 'point'
 			
 		place '40 turtles' group in 'space'
-		'40 turtles' speed (4 + random 6)
+		'40 turtles' speed (2 + random 4)
 		move '40 turtles' (random from 50 to MAXRAY) steps
-		clear 'space'
+		remove '40 turtles'
 	
 	random point inside 'distance' from boundary :
 		'point' : {

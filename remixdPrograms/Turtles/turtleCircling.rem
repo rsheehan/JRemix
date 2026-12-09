@@ -21,7 +21,7 @@ move 'arrows' to start positions :
 	turn 'arrows' -90 degrees
 
 animate 'arrows' :
-	'arrows' speed 5
+	'arrows' speed 2
 	move 'arrows' (2 × RADIUS × π ÷ 180) steps
 	turn 'arrows' -2 degrees
 

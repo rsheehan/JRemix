@@ -6,7 +6,7 @@ RADIUS : 300
 
 prepare 'arrows'
 move 'arrows' around the circle
-remove 'arrows'
+remove 'arrows' from circle
 
 -----------------------------------
 
@@ -28,7 +28,7 @@ using graphics, turtle
 			move 'arrows' (2π × RADIUS ÷ 180) steps
 			turn 'arrows' -2 degrees
 
-	remove 'arrows' :
+	remove 'arrows' from circle :
 		'arrows' speed 10
 		turn 'arrows' -90 degrees
 		move 'arrows' RADIUS steps

@@ -3,7 +3,7 @@ using graphics, turtle
 	'window' : a graphics window
 	TSPACE : a turtle space in 'window'
 	TURTLE : a turtle in TSPACE
-	
+
 using graphics
 	random turtle colour :
 		TURTLE colour (random colour)

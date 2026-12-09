@@ -647,13 +647,11 @@ index of 'value' in 'sequence' :
 			return 'count'
 
 =-
-Remove all values equal to 'item' from the 'list'.
+Remove all values equal to 'values' from the 'list'.
 =-
-remove all 'item' from #list :
-	'result' : {}
-	for each 'value' in #list 
-		if ('item' ≠ 'value')
-			append 'value' to 'result'
+remove all 'value' from #list :
+	'result' : filter #list by 'item' where
+		'item' ≠ 'value'
 	#list : 'result'
 
 =-

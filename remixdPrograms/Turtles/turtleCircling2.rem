@@ -3,14 +3,16 @@
 =================
 using graphics, turtle
 
+	TSPACE : a turtle space in (a graphics window)
+
 	prepare #arrows :
-		#arrows : a group of 36 turtles in (a turtle space in (a graphics window))
+		#arrows : a group of 36 turtles in TSPACE
 		'angle' : 0
 		#arrows pens up
 		for each 'arrow' in #arrows
 			'arrow' colour  (random colour)
 			'arrow' heading ('angle' increment by 10)
-			move 'arrow' RADIUS steps
+		move #arrows RADIUS steps
 	
 	move 'arrows' around the circle :
 		'arrows' speed 5
@@ -19,20 +21,29 @@ using graphics, turtle
 			move 'arrows' (2π × RADIUS ÷ 180) steps
 			turn 'arrows' -2 degrees
 
-	remove 'arrows' :
+	remove each arrow in 'arrows' :
 		'arrows' speed 10
 		'prev arrow' : null
 		for each 'arrow' in 'arrows'
-			turn 'arrow' -90 degrees
-			move 'arrow' RADIUS steps
-			if ('prev arrow' ≠ null)
-				hide 'prev arrow'
-			'prev arrow' : 'arrow'
-		hide 'arrow'
+			- make an individual 'arrow'
+			'replacement' : a turtle
+			'replacement' colour ('arrow' colour)
+			'replacement' position ('arrow' position)
+			'replacement' heading ('arrow' heading)
+			'replacement' pen up
+			place 'replacement' in ('arrow' turtle space)
+			hide 'arrow'
+-		for each 'arrow'
+-			turn 'replacement' -90 degrees
+-			move 'replacement' RADIUS steps
+-			if ('prev arrow' ≠ null)
+-				hide 'prev arrow'
+-			'prev arrow' : 'arrow'
+		-hide 'arrow'
 		
 -----------------------------------
 RADIUS : 300
 
 prepare 'arrows'
 move 'arrows' around the circle
-remove 'arrows'
+remove each arrow in 'arrows'

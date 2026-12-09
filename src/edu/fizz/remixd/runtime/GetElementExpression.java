@@ -38,7 +38,8 @@ public class GetElementExpression implements Expression {
             listOrMapPart = context.retrieve(listName, false);
         } catch (VarNotFoundException _) {
         }
-        if (listOrMapPart instanceof ArrayList<?> ||
+        if (listOrMapPart instanceof SafeRemixdList ||
+                listOrMapPart instanceof ArrayList<?> ||
                 listOrMapPart instanceof HashMap<?, ?> ||
                 listOrMapPart instanceof RangeExpression ||
         	    listOrMapPart instanceof Block) {
@@ -47,7 +48,7 @@ public class GetElementExpression implements Expression {
                 id = ((Expression) elementId).evaluate(context);
                 Object finalId = id;
                 switch (listOrMapPart) {
-                    case List nextList when finalId instanceof Number numId -> {
+                    case List nextList when finalId instanceof Number numId -> { // includes Range and SafeLists
                         int i = numId.intValue();
                         try {
                             listOrMapPart = nextList.get(i - 1); // java zero based, Remixd one based

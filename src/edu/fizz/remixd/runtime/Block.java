@@ -19,7 +19,7 @@ public class Block implements Expression {
     protected List<Expression> statements = new ArrayList<>();
 
     /** The block's context. */
-    private Context blockContext = null;
+    protected Context blockContext = null;
 
     public Block() {
     }

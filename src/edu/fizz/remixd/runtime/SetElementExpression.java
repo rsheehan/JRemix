@@ -121,7 +121,7 @@ public class SetElementExpression implements Expression {
         return map;
     }
 
-    private void setListComponentValue(Context context, ArrayList list, int index, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, VarNotFoundException, FunctionNotFoundException {
+    private void setListComponentValue(Context context, RemixdList list, int index, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, VarNotFoundException, FunctionNotFoundException {
         while (list.size() < index)
             list.add(null);
         if (listIndexes.isEmpty()) { // end of indexes so store the value
@@ -143,7 +143,7 @@ public class SetElementExpression implements Expression {
                     list.set(index - 1, makeMap(context, key, indexes, value));
                 }
             } else {
-                if (listMap instanceof ArrayList nextList)
+                if (listMap instanceof RemixdList nextList)
                     setListComponentValue(context, nextList, ((Number)id).intValue(), indexes, value);
                 else {
                     assert listMap instanceof HashMap;
@@ -173,7 +173,7 @@ public class SetElementExpression implements Expression {
                     map.put(key, makeMap(context, nextKey, indexes, value));
                 }
             } else {
-                if (listMap instanceof ArrayList nextList)
+                if (listMap instanceof RemixdList nextList)
                     setListComponentValue(context, nextList, ((Number)id).intValue(), indexes, value);
                 else {
                     assert listMap instanceof HashMap;

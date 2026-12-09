@@ -418,7 +418,11 @@ public class RemixdEditorWindow extends RemixdBaseWindow {
             stopAction.setEnabled(true);
             setEnabled(false); // changed back when running finishes or is terminated
             animations.clear();
-            remixRunner.execute(); // this causes the program to run in a background thread
+            try {
+                remixRunner.execute(); // this causes the program to run in a background thread
+            } catch (RuntimeException ex) {
+                System.err.println("\nProgram preemptively ended because of " + ex);
+            }
         }
     }
 

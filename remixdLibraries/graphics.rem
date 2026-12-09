@@ -131,6 +131,7 @@ library "edu.fizz.remixd.libraries.Graphics"
 	Create a graphic object with a 'position'.
 	=-
 	a shape at 'position' :
+		
 		create 'position'
 			'type' : "Shape"
 
@@ -170,6 +171,7 @@ library "edu.fizz.remixd.libraries.Graphics"
 	The width is 3 pixels by default.
 	=-
 	a/an 'colour' line from 'start' to 'finish' :
+		
 		create 'start', 'finish', 'colour'
 			'type'   : "Line"
 			'width'  : 3
@@ -211,6 +213,7 @@ library "edu.fizz.remixd.libraries.Graphics"
 	Create a 'colour' circle of radius 'radius' at 'position'.
 	=-
 	a/an 'colour' circle of radius 'radius' at 'position' :
+		
 		extend a shape at 'position', 'colour', 'radius'
 			'type'     : "Circle"
 			'outline colour' : null ; no outline
@@ -240,9 +243,10 @@ library "edu.fizz.remixd.libraries.Graphics"
 	Return a panel with multiple layers based on 'JGraphics panel'.
 	=-
 	a 'JGraphics panel' with layers :
+		
 		'panel' : create 'JGraphics panel'
 			'type' : "Graphics Panel"
-			'layers' : { a base layer for 'JGraphics panel' }
+			'layers' : safe list { a base layer for 'JGraphics panel' }
 			'colour' : DARK-BLUE ; set by "MY colour 'the colour'"
 
 			getters
@@ -268,6 +272,16 @@ library "edu.fizz.remixd.libraries.Graphics"
 			=-
 			MY base layer : ; a fake getter
 				'layers'{1}
+				
+			=-
+			Remove the 'layer' from the panel 'OBJECT'.
+			Protected against multiple simultaneous calls.
+			=-
+			remove 'layer' from ME :
+				lock
+					'new layers' : filter 'layers' by 'item' where 
+						'item' ≠ 'layer'
+				'layers' : safe list 'new layers'
 
 			=-
 			Place the 'shape' in the base layer of the panel 'OBJECT'.
@@ -297,6 +311,12 @@ library "edu.fizz.remixd.libraries.Graphics"
 			show MY mouse cursor :
 				show cursor over 'JGraphics panel' ; Java
 				
+			=-
+			Clear only the base layer of the panel 'OBJECT'
+			=-
+			clear MY base layer :
+				clear 'JGraphics panel' base layer
+				
 			==================
 			Clears all layers.
 			==================
@@ -312,7 +332,7 @@ library "edu.fizz.remixd.libraries.Graphics"
 			=-
 			clear ME leaving the base layer :
 				make the 'JGraphics panel' background 'colour'
-				'layers' : { 'layers'{1} }
+				'layers' : safe list { 'layers'{1} }
 				update ME
 
 			======
@@ -361,8 +381,8 @@ library "edu.fizz.remixd.libraries.Graphics"
 	a graphics window :
 		'JWindow' : a "Drawing" window of STD-WIDTH by STD-HEIGHT ; Java
 		show 'JWindow' ; Java
-		'JGraphics panel' : the 'JWindow' graphics panel ; Java
-		a 'JGraphics panel' with layers
+		'jgraphics panel' : the 'JWindow' graphics panel ; Java
+		a 'jgraphics panel' with layers
 
 	=-
 	Create a shape layer.
@@ -371,9 +391,10 @@ library "edu.fizz.remixd.libraries.Graphics"
 	Animations should be placed in ordinary shape layers.
 	=-
 	a shape layer :
+		
 		create
 			'type' : "Shape Layer"
-			'shapes' : {}
+			'shapes' : safe list {}
 
 			getter
 				'shapes'
@@ -392,7 +413,7 @@ library "edu.fizz.remixd.libraries.Graphics"
 			Clear all shapes from the shape layer 'OBJECT'.
 			=-
 			clear MY shapes :
-				'shapes' : {}
+				'shapes' : safe list {}
 
 			=-
 			Prepare and show the shapes of the shape layer 'OBJECT' on the
@@ -410,6 +431,7 @@ library "edu.fizz.remixd.libraries.Graphics"
 	Animations should not be placed in the base layer.
 	=-
 	a base layer for 'JGraphics panel' :
+		
 		create 'JGraphics panel'
 			'type' : "Base Layer"
 
@@ -453,6 +475,7 @@ library "edu.fizz.remixd.libraries.Graphics"
 	Create an animation object which executes 'changes' every 'n' ticks.
 	=-
 	every 'n' tick/ticks ['changes'] :
+		
 		create 'changes'
 			'ticks' : 'n'
 			'counter' : 'n'

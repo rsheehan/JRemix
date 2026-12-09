@@ -460,7 +460,9 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         public Iterator<?> execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
             Iterator<?> iterator = null;
             Object listMapOrString = context.retrieve("list", false);
-            if (listMapOrString instanceof List list)
+            if (listMapOrString instanceof SafeRemixdList safeList)
+                iterator = safeList.iterator();
+            else if (listMapOrString instanceof List list)
                 iterator = list.iterator();
             else if (listMapOrString instanceof Map map)
                 iterator = map.keySet().iterator();
@@ -506,7 +508,13 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         @Override
         public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
             Iterator<?> iterator = (Iterator<?>)context.retrieve("iterator", false);
-            return iterator.next();
+            Object result = null;
+            try {
+                result = iterator.next();
+            } catch (ConcurrentModificationException ex) {
+                System.err.println(ex);
+            }
+            return result;
         }
     }
 
@@ -593,7 +601,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             Object object = context.retrieve("sequence", false);
             int index = ((Long) context.retrieve("index", false)).intValue();
             //noinspection rawtypes
-            if (object instanceof ArrayList list) { // includes RangeExpressions
+            if (object instanceof List list) { // includes SafeRemixdList and RangeExpressions
                 if (index < 1 || index > list.size()) {
                     return null;
                 } else {
@@ -604,12 +612,6 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
                     return "";
                 } else {
                     return String.valueOf(string.charAt(index - 1));
-                }
-            } else if (object instanceof RangeExpression range) {
-                if (index < 1 || index > range.size()) {
-                    return null;
-                } else {
-                    return range.get(index - 1 );
                 }
             } else if (object instanceof byte[] array) {
                 if (index < 1 || index > array.length) {
@@ -724,6 +726,51 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
                 length = block.statements.size();
             }
             return length;
+        }
+    }
+
+    public static final class MakeSafeList extends Function {
+
+        public MakeSafeList() {
+            super(
+                    List.of("safe list ⫾"),
+                    List.of("list"),
+                    List.of(false),
+                    false,
+                    "Make a safe list out of 'list'.\n" +
+                            "A safe list can be modified in one thread while iterating in another."
+            );
+        }
+
+        @Override
+        public SafeRemixdList execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+             RemixdList original = (RemixdList) context.retrieve("list", false);
+            return new SafeRemixdList(original);
+        }
+    }
+
+    public static final class RunLockBlock extends Function {
+
+        final Object lockObject = new Object();
+
+        public RunLockBlock() {
+            super(
+                    List.of("lock ⫾"),
+                    List.of("block"),
+                    List.of(true),
+                    false,
+                    "The 'block' is locked to run in a single thread at a time."
+            );
+        }
+
+        @Override
+        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException, InterruptedException, ReturnException {
+            Block blockToLock = (Block) context.retrieve("block", false);
+            Object result = null;
+            synchronized (lockObject) {
+                result = blockToLock.evaluate(context);
+            }
+            return result;
         }
     }
 

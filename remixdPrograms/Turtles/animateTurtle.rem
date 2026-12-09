@@ -3,7 +3,7 @@ repeat 4 times …
 	move 'turtle' 200 steps
 	turn 'turtle' 90 degree
 
-using graphics, from "turtle2"
+using graphics, turtle
 	
 	setup #turtle :
 		'window' : a graphics window

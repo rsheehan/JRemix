@@ -1,0 +1,23 @@
+setup 'turtle' and 'window'
+
+'speed' : 20
+repeat
+	'turtle' speed 'speed'
+	'turtle' draw a square
+	'speed' : convert (ask "Enter the turtle speed, 0 to finish") to integer
+	clear 'window' base layer
+… until 
+	'speed' < 1
+	
+'turtle' draw a square :
+	repeat 4 times 
+		move 'turtle' 200 steps
+		turn 'turtle' 90 degrees
+
+-=======================-
+using graphics, turtle
+	
+	setup #turtle and #window :
+		#window : a graphics window
+		#turtle : a turtle in (a turtle space in #window)
+		show #turtle

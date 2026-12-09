@@ -1,5 +1,5 @@
 using graphics, turtle
-	'space' : a turtle space in (the graphics panel)
+	'space' : a turtle space in (a graphics window)
 	'turtle' : a turtle
 
 	draw square of 'size' with 'turtle' :

@@ -1,22 +1,26 @@
-setup 'the window' and 'turtle space'
 
-'back layer'  : 'the window' base layer
-'the mountains' : the mountains
-add 'the mountains' on the 'back layer'
-update 'the window'
-
-using graphics, from "turtle2"
+using graphics, turtle
 	
-	setup #window and #space :
-		#window : a graphics window
-		#space : a turtle space in #window
+	'the window' : a graphics window
+	'turtle space' : a turtle space in 'the window'
 
+	'back layer'  : 'the window' base layer
+	'the mountains' : the mountains
+	position 'the mountains' on the 'back layer'
+	update 'the window'
+	
+	when mouse pressed in 'the window' use 'position'
+		'point' : panel coordinate 'position' to turtle coordinate
+		explosion in 'turtle space' at 'point'
+
+	- functions -
+	
 	the mountains :
 		apply
 			a DARK-GREY mountain with BLACK edges of height 300 based at 800
 		… 15 times
 		
-	add 'the mountains' on the 'layer' :
+	position 'the mountains' on the 'layer' :
 		for each 'mountain' in 'the mountains'
 			place 'mountain' in 'layer'
 			
@@ -32,29 +36,18 @@ using graphics, from "turtle2"
 		'mountain' outline colour 'outline colour'
 		'mountain'
 	
-	star explosion in 'space' at 'point':
-		'40 turtles' : a group of 40 turtles
-		-'point' : { random STD-WIDTH - CENTRE-X, CENTRE-Y - random 500 }
+	star group in 'space' at 'point' :
+		'40 turtles' : a group of 40 turtles in 'space'
+		'40 turtles' transient true
 		'angle' : 0
 		for each 'turtle' in '40 turtles'
 			'turtle' heading  (add 9 to 'angle')
 			'turtle' colour   (random colour)
 			'turtle' position 'point'
-			'turtle' transient true
-		place '40 turtles' group in 'space'
-		'40 turtles' speed 50
 		'40 turtles'
 		
-	'explosion' effect : ; I need to do this on the event dispatch thread
-		'explosion' speed (4 + random 6)
-		"moving " ~ 
+	explosion in 'turtle space' at 'point' : ; I need to do this on the event dispatch thread
+		'explosion' : star group in 'turtle space' at 'point'
+		'explosion' speed (2 + random 2)
 		move 'explosion' (random from 50 to 200) steps
-		
-		
-	when mouse pressed in 'the window' use 'position'
-		clear 'the window' leaving the base layer
-		'point' : panel coordinate 'position' to turtle coordinate
-		'explosion' : star explosion in 'turtle space' at 'point'
-		'explosion' effect
-
-pause 10 seconds
+		remove 'explosion'
