@@ -81,6 +81,7 @@ methodSigPart		: WORD						# methSigWord
 blockOfStatements	: LBLOCK statement* RBLOCK ;
 
 statement			: assignmentStatement	# assStatement	// label not used
+					| setterStatement		# setStatement
 					| printStatement		# prStatement	// label not used
 					| expression 			# expr			// label only used for error checking
 					| REDO					# redo
@@ -93,6 +94,8 @@ endOfStatement		: EOL | EOS ;
 assignmentStatement	: IDENTIFIER COLON expression 			# setVariable
 					| IDENTIFIER listPart+ COLON expression	# setListElement
 					;
+
+setterStatement		: IDENTIFIER WORD+ COLON expression	;
 
 printStatement		: (expression (COMMA expression)*)? (ENDPRINT | PRINTLN) ;
 

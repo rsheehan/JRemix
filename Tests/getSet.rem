@@ -23,3 +23,16 @@ test {
 		'P' name
 	… expected "*Peter**Peter*"
 }
+↲
+'P' : a person
+
+test {
+	"Overwritten user defined getter."
+		'P' name
+	… expected "RobertRobert"
+
+	"User defined setter."
+		'P' name : "Peter"
+		'P' name
+	… expected "*Peter**Peter*"
+}

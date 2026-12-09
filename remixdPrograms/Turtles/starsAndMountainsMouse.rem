@@ -33,21 +33,21 @@ using graphics, turtle
 			{ 'width' ÷ 2, 0 }
 			{ -'width' ÷ 2, 0 }
 		} scaled by 1 at { 'centre', 'level' }
-		'mountain' outline colour 'outline colour'
+		'mountain' outline colour : 'outline colour'
 		'mountain'
 	
 	star group in 'space' at 'point' :
 		'40 turtles' : a group of 40 turtles in 'space'
-		'40 turtles' transient true
+		'40 turtles' transient : true
 		'angle' : 0
 		for each 'turtle' in '40 turtles'
-			'turtle' heading  (add 9 to 'angle')
-			'turtle' colour   (random colour)
-			'turtle' position 'point'
+			'turtle' heading : add 9 to 'angle'
+			'turtle' colour : random colour
+			'turtle' position : 'point'
 		'40 turtles'
 		
 	explosion in 'turtle space' at 'point' : ; I need to do this on the event dispatch thread
 		'explosion' : star group in 'turtle space' at 'point'
-		'explosion' speed (2 + random 2)
+		'explosion' speed : 2 + random 2
 		move 'explosion' (random from 50 to 200) steps
 		remove 'explosion'

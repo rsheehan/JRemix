@@ -211,6 +211,13 @@ public interface RemixdParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitAssStatement(RemixdParser.AssStatementContext ctx);
 	/**
+	 * Visit a parse tree produced by the {@code setStatement}
+	 * labeled alternative in {@link RemixdParser#statement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSetStatement(RemixdParser.SetStatementContext ctx);
+	/**
 	 * Visit a parse tree produced by the {@code prStatement}
 	 * labeled alternative in {@link RemixdParser#statement}.
 	 * @param ctx the parse tree
@@ -265,6 +272,12 @@ public interface RemixdParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitSetListElement(RemixdParser.SetListElementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link RemixdParser#setterStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSetterStatement(RemixdParser.SetterStatementContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link RemixdParser#printStatement}.
 	 * @param ctx the parse tree

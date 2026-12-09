@@ -502,6 +502,26 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
         return new ConstantAssignmentStatement(constName, expression);
     }
 
+    /** IDENTIFIER WORD+ COLON expression */
+    @Override
+    public Expression visitSetterStatement(RemixdParser.SetterStatementContext ctx) {
+        int lineNumber = ctx.getStart().getLine() - 1;
+        int lineOffset = ctx.getStart().getCharPositionInLine();
+        FunctionCallExpression setterCall = new FunctionCallExpression(fileName, lineNumber, lineOffset);
+        Expression object = new VarValueExpression(identifier(ctx.IDENTIFIER().getText()), fileName, lineNumber, lineOffset);
+        setterCall.addParam(object);
+        int i = 0;
+        StringBuilder fieldName = new StringBuilder();
+        while (i < ctx.WORD().size()) {
+            fieldName.append(ctx.WORD(i++).getText()).append(' ');
+        }
+        fieldName.deleteCharAt(fieldName.length() - 1);
+        setterCall.addToName(fieldName.toString());
+        Expression expression = (Expression) visit(ctx.expression());
+        setterCall.addParam(expression);
+        return setterCall;
+    }
+
     /** (expression (COMMA expression)*)? (ENDPRINT | PRINTLN) */
     public PrintStatement visitPrintStatement(RemixdParser.PrintStatementContext ctx) {
         List<Expression> expressionList = new ArrayList<>();
@@ -765,7 +785,6 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
     /** callPart callPart+ | singleWord */
     @Override
     public Expression visitFunctionCall(RemixdParser.FunctionCallContext ctx) {
-//        String fileName = RemixdPrepareRun.getFileName();
         int lineNumber = ctx.getStart().getLine() - 1;
         int lineOffset = ctx.getStart().getCharPositionInLine();
         FunctionCallExpression funcCall = new FunctionCallExpression(fileName, lineNumber, lineOffset);

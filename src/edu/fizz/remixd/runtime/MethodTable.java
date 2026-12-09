@@ -39,10 +39,10 @@ public class MethodTable extends HashMap<String, Method> {
         // add a setter to the method table
         // now words like : MY varName 'value', set MY varName to 'value'
         MethodName methodSig = new MethodName();
-        methodSig.addToName("/set");
+//        methodSig.addToName("/set");
         methodSig.setSelfRefNow();
         methodSig.addToName(varName);
-        methodSig.addToName("/to");
+//        methodSig.addToName("/to");
         methodSig.addParam("expression"); // a formal parameter
         Block block = new Block();
         block.addStatement(new SetterAssignment(varName));
