@@ -105,10 +105,10 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             try {
                 // COULD HAVE EDITING INFORMATION IN THE CONTEXT
                 if (completing)
-                    EvalVisitorForEditor.addIdentifierStack.push(false);
+                    EvalVisitorForEditor.includedLibraryStack.push(false);
                 included = RemixdPrepareRun.loadPackage(filename, completing);
                 if (completing)
-                    EvalVisitorForEditor.addIdentifierStack.pop();
+                    EvalVisitorForEditor.includedLibraryStack.pop();
                 /*
                 If the package finishes with a statement which is a "library" that
                 needs to be kept for evaluating with "using".

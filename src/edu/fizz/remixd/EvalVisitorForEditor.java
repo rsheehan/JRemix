@@ -32,15 +32,15 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
     // Every included file adds a false onto the stack.
     // Popped off when the included file is finished.
     // So the top of the stack being true means we are in the main program.
-    public static final Stack<Boolean> addIdentifierStack;
+    public static final Stack<Boolean> includedLibraryStack;
 
     // The programLibIdentifiers connect a library name with its library so that
     // we can find constants declared in the library when completing.
     private final HashMap<String, Expression> programLibIdentifiers = new HashMap<>();
 
     static {
-        addIdentifierStack = new Stack<>();
-        addIdentifierStack.push(true);
+        includedLibraryStack = new Stack<>();
+        includedLibraryStack.push(true);
     }
 
     public EvalVisitorForEditor(String fileName) {
@@ -84,7 +84,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
                 LibraryExpression libraryExpression = (LibraryExpression) visit(node);
                 programLibrary.block.addStatement(libraryExpression);
                 // so program and its visible libraries can be used for completions
-                if (addIdentifierStack.peek()) {
+                if (includedLibraryStack.peek()) {
                     try {
                         LibrariesAndCompletions.addLibrary(libraryExpression);
                     } catch (StandardFunctionRedefinedException e) {
@@ -134,6 +134,9 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
         LibraryExpression library = (LibraryExpression) visit(ctx.libraryName());
         // so all statements and functions go to this library
         library.setTrueLibrary();
+        LibraryExpression savedProgramLibrary = programLibrary;
+        // constants and functions get stored in this library not the main program
+        programLibrary = library; // causes addVariableWithPos to go to the library
         int n = ctx.getChildCount();
         for (int i = 0; i < n; i++) {
             ParseTree node = ctx.getChild(i);
@@ -154,15 +157,10 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
 
             // usingStatement
             } else if (node instanceof RemixdParser.UsingStatementContext) {
-                LibraryExpression program = programLibrary;
-                // constants and functions get stored in this library not the main program
-                programLibrary = library;
-                // was UsingLibBlock usingLibBlock = (UsingLibBlock)visit(node);
                 visit(node); // just need to visit
-                programLibrary = program;
             }
         }
-        if (addIdentifierStack.peek()) { // if in main program, not included file
+        if (includedLibraryStack.peek()) { // if in main program, not included file
             int blockLineStart = ctx.getStart().getLine() - 1;
             int blockLineFinish = ctx.getStop().getLine() - 1;
             library.addToValidLines(new int[]{blockLineStart, blockLineFinish});
@@ -170,6 +168,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
             UsingLibBlock usingLibBlock = new UsingLibBlock(new Expression[]{library}, library);
             LibrariesAndCompletions.addUsingLibBlock(usingLibBlock);
         }
+        programLibrary = savedProgramLibrary;
         return library;
     }
 
@@ -213,7 +212,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
         }
         try {
             usingBlock = (LibraryExpression) visit(ctx.usingBlock()); // only used for active lines
-            if (addIdentifierStack.peek()) { // we are dealing with the main program not an included file
+            if (includedLibraryStack.peek()) { // we are dealing with the main program not an included file
                 for (LibraryExpression lib : libraryExpressions) {
                     lib.addToValidLines(usingBlock.getActiveLines().getFirst());
                 }
@@ -222,7 +221,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
             // just incomplete error while editing
         }
         // need the usingLibBlock for the order of libs if more than one
-        if (addIdentifierStack.peek()) {
+        if (includedLibraryStack.peek()) {
             UsingLibBlock usingLibBlock = new UsingLibBlock(libraryExpressions.toArray(new Expression[0]), usingBlock);
             LibrariesAndCompletions.addUsingLibBlock(usingLibBlock);
         }
@@ -287,7 +286,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
         int blockLineStart = ctx.getStart().getLine() - 1;
         int blockLineFinish = ctx.getStop().getLine() - 1;
         LibraryExpression usingBlock = new LibraryExpression();
-        if (addIdentifierStack.peek())
+        if (includedLibraryStack.peek())
             usingBlock.addToValidLines(new int[]{blockLineStart, blockLineFinish});
         for (int i = 0; i < ctx.getChildCount(); i++) {
             ParseTree node = ctx.getChild(i);

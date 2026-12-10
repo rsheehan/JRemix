@@ -265,8 +265,10 @@ public class LibrariesAndCompletions {
         if (searchWord.endsWith("'")) // remove trailing ' for checking
             searchWord = searchWord.substring(0, searchWord.length() - 1);
 
-        LibraryExpression library = addedLibraries.getLast();
-        matchVarInLib(searchWord, lineNumber, library, original, variableCompletions);
+//        LibraryExpression library = addedLibraries.getLast();
+        for (LibraryExpression library : addedLibraries.reversed()) {
+            matchVarInLib(searchWord, lineNumber, library, original, variableCompletions);
+        }
 
         // then check from variables added when code text areas are evaluated
         for (String variable : allVariableNames) {
