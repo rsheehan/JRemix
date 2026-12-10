@@ -273,11 +273,19 @@ public interface RemixdParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitSetListElement(RemixdParser.SetListElementContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link RemixdParser#setterStatement}.
+	 * Visit a parse tree produced by the {@code setterIdentifier}
+	 * labeled alternative in {@link RemixdParser#setterStatement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitSetterStatement(RemixdParser.SetterStatementContext ctx);
+	T visitSetterIdentifier(RemixdParser.SetterIdentifierContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code setterExpression}
+	 * labeled alternative in {@link RemixdParser#setterStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSetterExpression(RemixdParser.SetterExpressionContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link RemixdParser#printStatement}.
 	 * @param ctx the parse tree
@@ -396,6 +404,13 @@ public interface RemixdParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitExprLessEql(RemixdParser.ExprLessEqlContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code exprGetterField}
+	 * labeled alternative in {@link RemixdParser#expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitExprGetterField(RemixdParser.ExprGetterFieldContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code exprWordProduct}
 	 * labeled alternative in {@link RemixdParser#expression}.

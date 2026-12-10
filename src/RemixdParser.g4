@@ -95,7 +95,10 @@ assignmentStatement	: IDENTIFIER COLON expression 			# setVariable
 					| IDENTIFIER listPart+ COLON expression	# setListElement
 					;
 
-setterStatement		: IDENTIFIER WORD+ COLON expression	;
+setterStatement		: IDENTIFIER WORD+ COLON expression		# setterIdentifier
+					// since if expression is function call it grabs WORDs to the right
+					| expression WORD+ COLON expression		# setterExpression
+					;
 
 printStatement		: (expression (COMMA expression)*)? (ENDPRINT | PRINTLN) ;
 
@@ -109,6 +112,7 @@ expression			: MINUS expression						# exprMinus
 					| expression EQUAL expression			# exprEqual
 					| expression NOTEQUAL expression		# exprNotEql
 					| expression CONCAT expression			# exprConcat
+					| listElement WORD+		# exprGetterField // may be ambiguous
 					| listElement			# exprListElement // before functionCall
 					| functionCall			# exprFncCall
 					| CONSTANT				# exprConstant

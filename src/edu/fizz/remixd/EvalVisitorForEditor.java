@@ -612,22 +612,15 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
 
     /** IDENTIFIER WORD+ COLON expression */
     @Override
-    public Expression visitSetterStatement(RemixdParser.SetterStatementContext ctx) {
-//        int lineNumber = ctx.getStart().getLine() - 1;
-//        int lineOffset = ctx.getStart().getCharPositionInLine();
-//        FunctionCallExpression setterCall = new FunctionCallExpression(fileName, lineNumber, lineOffset);
-//        Expression object = new VarValueExpression(identifier(ctx.IDENTIFIER().getText()), fileName, lineNumber, lineOffset);
-//        setterCall.addParam(object);
-//        int i = 0;
-//        StringBuilder fieldName = new StringBuilder();
-//        while (i < ctx.WORD().size()) {
-//            fieldName.append(ctx.WORD(i++).getText()).append(' ');
-//        }
-//        fieldName.deleteCharAt(fieldName.length() - 1);
-//        setterCall.addToName(fieldName.toString());
-//        Expression expression = (Expression) visit(ctx.expression());
-//        setterCall.addParam(expression);
-//        return setterCall;
+    public Expression visitSetterIdentifier(RemixdParser.SetterIdentifierContext ctx) {
+	    // see EvalVisitor
+        return null;
+    }
+
+    /** expression WORD+ COLON expression */
+    @Override
+    public Expression visitSetterExpression(RemixdParser.SetterExpressionContext ctx) {
+        // see EvalVisitor
         return null;
     }
 
@@ -723,6 +716,13 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
         concatCall.addToName(ctx.CONCAT().getText().trim()); // need to trim because of spaces
         concatCall.addParam(second);
         return concatCall;
+    }
+
+    /** listElement WORD+ (from expression) */
+    @Override
+    public Expression visitExprGetterField(RemixdParser.ExprGetterFieldContext ctx) {
+        // see EvalVisitor
+        return null;
     }
 
     /** LPAREN EOL* expression EOL* RPAREN */

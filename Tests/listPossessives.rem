@@ -28,6 +28,11 @@ test {
 		'Z' y
 	… expected 2
 
+	"Set simple possessive alternative"
+		'Z' y : 5
+		'Z' y
+	… expected 5
+
 	"Get list item possessive"
 		('list'{1}) y
 	… expected 99
@@ -36,13 +41,27 @@ test {
 		('list'{1}) x 3
 		('list'{1}) x
 	… expected 3
+	
+	"Set list item possessive alternative"
+		'list'{1} x : 6 ; or ('list'{1}) x : 6
+		'list'{1} x
+	… expected 6
 
 	"Set list 2D item possessive"
 		('list'{2}{2}) y 4
 		('list'{2}{2}) y
 	… expected 4
 	
+	"Set list 2D item possessive alternative"
+		'list'{2}{2} y : 7
+		'list'{2}{2} y
+	… expected 7
+	
 	"In binary operation"
 		('list'{1}) x + ('list'{2}{2}) y
-	… expected 7
+	… expected 13
+	
+	"In binary operation alternative"
+		'list'{1} x + 'list'{2}{2} y
+	… expected 13
 }
