@@ -1,16 +1,15 @@
 library
 	using graphics
 		'abcdef' : 234
-		
 		'black' : BLACK
-		'b'
-		'a'
+		'b' ; 'black'
+		'a' ; 'abcdef'
 	'azzzzz' : 3
-	'a'
-	'b'
+	'a' ; 'abcdef', 'azzzzz'
+	'b' ; 'black'
 
 'more and more' : 23
 
-'a' ↲
-'b'
-'more and more'
+'a' ; nothing 
+'b' ; nothing
+'more' ; 'more and more'

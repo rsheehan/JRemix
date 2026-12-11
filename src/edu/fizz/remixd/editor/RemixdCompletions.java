@@ -7,7 +7,6 @@ import javax.swing.text.BadLocationException;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -114,7 +113,6 @@ public class RemixdCompletions {
             if (!seedWord.isEmpty() && !completions.isEmpty()) {
                 int lineStart = textArea.getLineStartOffsetOfCurrentLine();
                 int seedLength = seedWord.length();
-                Collections.sort(completions);
                 completions.add(seedWord + "\n");
                 completionsHere = new CompletionInfo(completions, lineOffset[0] + lineStart);
                 completionAndDoc = completionsHere.nextCompletion();

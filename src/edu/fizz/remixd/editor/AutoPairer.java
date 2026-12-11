@@ -1,6 +1,7 @@
 package edu.fizz.remixd.editor;
 
 import javax.swing.*;
+import javax.swing.text.BadLocationException;
 import java.awt.event.ActionEvent;
 import java.util.Map;
 
@@ -62,20 +63,29 @@ public class AutoPairer {
             textArea.setCaretPosition(selectionEnd + 1);
             return;
         }
-        if (typed.equals(matched)) { // e.g. "" or ''
-            // check the next character
-            String text = textArea.getText();
-            if (text.length() > caretPos)
-                if (text.charAt(caretPos) == matched.charAt(0))
-                    if (text.length() > caretPos + 1) {
-                        if (text.charAt(++caretPos) != matched.charAt(0)) {
-                            textArea.setCaretPosition(caretPos);
-                            return;
-                        }
-                    } else {
-                        textArea.setCaretPosition(++caretPos);
-                        return;
-                    }
+        try {
+            if (AutoUtil.blankBefore(textArea, caretPos) && AutoUtil.blankAfter(textArea, caretPos)) {
+                if (typed.equals(matched)) { // e.g. "" or ''
+                    // check the next character
+                    String text = textArea.getText();
+                    if (text.length() > caretPos)
+                        if (text.charAt(caretPos) == matched.charAt(0))
+                            if (text.length() > caretPos + 1) {
+                                if (text.charAt(++caretPos) != matched.charAt(0)) {
+                                    textArea.setCaretPosition(caretPos);
+                                    return;
+                                }
+                            } else {
+                                textArea.setCaretPosition(++caretPos);
+                                return;
+                            }
+                }
+            } else {
+                textArea.insert(typed, caretPos);
+                return;
+            }
+        } catch (BadLocationException e) {
+            return;
         }
 
         // Insert the two characters at the current cursor placement

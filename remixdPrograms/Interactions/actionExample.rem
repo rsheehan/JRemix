@@ -1,7 +1,7 @@
 using graphics
 	'window' : a graphics window
 	'square' : a square
-	'square' size 40
+	'square' size : 40
 	
 	'layer' : 'window' next layer
 	place 'square' in 'layer'

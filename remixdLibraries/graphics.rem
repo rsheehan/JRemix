@@ -341,7 +341,7 @@ library "edu.fizz.remixd.libraries.Graphics"
 			
 			=-
 			Set up a key action.
-			When the 'key' is pressed in the panel 'OBJECT' the [block] executes.
+			When the 'key' is pressed in the panel 'OBJECT' the 'block' executes.
 			Keys are "A" "B" … "Z" but also "UP", "DOWN" etc.
 			=-
 			when 'key' pressed in ME ['block'] :
@@ -496,19 +496,19 @@ library "edu.fizz.remixd.libraries.Graphics"
 	=======================================================================
 	
 	=-
-	
+	Animate 'animation' at 'n' ticks per second, stopping when 'condition' is true.
 	=-
 	animate at 'n' tick/ticks per second ['animation'] until ['condition'] :
 		animate at 'n' ticks per second 'animation' until 'condition' then null ; Java
 
 	=-
-	Animate 'block' in 'the window' 'number' times at 'n' ticks per second.
+	Animate 'animation' in 'the window' 'number' times at 'n' ticks per second.
 	=-
-	animate 'the window' 'number' times at 'n' tick/ticks per second ['block'] :
-		animate 'the window' 'number' times at 'n' ticks per second 'block' then null
+	animate 'the window' 'number' times at 'n' tick/ticks per second ['animation'] :
+		animate 'the window' 'number' times at 'n' ticks per second 'animation' then null
 		
 	=-
-	Animate 'block' in 'the window' 'number' times at 'n' ticks per second
+	Animate 'animation' in 'the window' 'number' times at 'n' ticks per second
 	then execute 'following' block.
 	=-
 	animate 'the window' 'number' times at 'n' tick/ticks per second ['animation']

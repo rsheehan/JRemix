@@ -8,6 +8,8 @@ import javax.swing.text.BadLocationException;
 
 public class AutoUtil {
 
+    private static final String whitespace = " \t\n";
+
     public static String extractLine(RemixdTextArea textArea, int lineNumber) {
         try {
             // Line numbers usually start at 0
@@ -90,6 +92,28 @@ public class AutoUtil {
         int lineNum = textArea.getLineOfOffset(pos);
         int startOfLinePos = textArea.getLineStartOffset(lineNum);
         return pos == startOfLinePos;
+    }
+
+    /*
+    Returns true either if the position before pos is blank or pos is start of document.
+     */
+    public static boolean blankBefore(RemixdTextArea textArea, int pos) throws BadLocationException {
+        String preceeding;
+        if (pos == 0)
+            return true;
+        preceeding = textArea.getText(pos - 1, 1);
+        return whitespace.contains(preceeding);
+    }
+
+    /*
+    Returns true either if the position after pos is blank or pos is end of document.
+     */
+    public static boolean blankAfter(RemixdTextArea textArea, int pos) throws BadLocationException {
+        String following;
+        if (pos == textArea.getDocument().getLength())
+            return true;
+        following = textArea.getText(pos, 1);
+        return whitespace.contains(following);
     }
 
     /*

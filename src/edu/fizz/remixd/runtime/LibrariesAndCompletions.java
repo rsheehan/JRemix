@@ -332,8 +332,15 @@ public class LibrariesAndCompletions {
         }
         // then check against methods
         searchForCompletions(searchWord, methodTableForCompletions, completionsAtStart, completionsConsecutive, functionDisplayNames);
-        ArrayList<String> allCompletions = new ArrayList<>(completionsAtStart);
-        allCompletions.addAll(completionsConsecutive);
+        // and order each collection
+        List<String> sortedListAtStart = completionsAtStart.stream()
+                .sorted()
+                .toList();
+        List<String> sortedListConsecutive = completionsConsecutive.stream()
+                .sorted()
+                .toList();
+        ArrayList<String> allCompletions = new ArrayList<>(sortedListAtStart);
+        allCompletions.addAll(sortedListConsecutive);
 
         return allCompletions;
     }
