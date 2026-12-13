@@ -141,14 +141,14 @@ for each #item in 'sequence' ['block'] :
 =-
 Run 'block' for each 'number' from 'start' to 'finish'.
 =-
-for each #number from 'start' to 'finish' ['block'] :
+for each #number from 'start' /down to 'finish' ['block'] :
 	for each #number in ('start' to 'finish')'block'
 
 =-
 Run 'block' for each 'number' from 'start' to 'finish' in steps of 'step'.
 'step' is coerced to be positive if 'start' ≤ 'finish' otherwise negative.
 =-
-for each #number from 'start' to 'finish' in steps of 'step' ['block']:
+for each #number from 'start' /down to 'finish' in steps of 'step' ['block']:
 	if ('start' ≤ 'finish')
 		'test' : [#number ≤ 'finish']
 		'step' : |'step'|

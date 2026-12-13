@@ -4,7 +4,7 @@
 
 insertion sort 'the list' :
 	for each 'position' from 2 to (end of 'the list')
-		for each 'this' from 'position' to 2
+		for each 'this' from 'position' down to 2
 			swap position if element to the left is greater than 'this' in 'the list'
 
 swap position if element to the left is greater than 'this' in 'the list' ::
