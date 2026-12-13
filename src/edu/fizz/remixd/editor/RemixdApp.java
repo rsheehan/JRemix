@@ -185,7 +185,7 @@ public class RemixdApp extends RemixdBaseWindow {
 
     /***********************************/
 
-    private JMenu createViewMenu() {
+    public JMenu createViewMenu() {
         JMenu menu = new JMenu("View");
         lightDarkThemeAction = new LightDarkThemeAction();
         menu.add(lightDarkThemeAction);
@@ -194,7 +194,7 @@ public class RemixdApp extends RemixdBaseWindow {
 
     class LightDarkThemeAction extends AbstractAction {
 
-        boolean dark = true;
+        static boolean dark = true;
 
         public LightDarkThemeAction() {
             super("Light/Dark theme");

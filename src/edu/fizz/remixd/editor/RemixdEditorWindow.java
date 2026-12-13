@@ -49,6 +49,8 @@ public class RemixdEditorWindow extends RemixdBaseWindow {
         menuBar.add(editMenu);
         JMenu controlMenu = createControlMenu();
         menuBar.add(controlMenu);
+        JMenu viewMenu = remixdApp.createViewMenu();
+        menuBar.add(viewMenu);
         setJMenuBar(menuBar);
 
         setContentPane(remixPanel);
