@@ -2,6 +2,11 @@ using graphics, turtle
 	
 	MAXRAY : 200
 	
+	'turtle space' : a turtle space in (a graphics window)
+	
+	repeat 20 times
+		star explosion in 'turtle space'
+	
 	star explosion in 'space' :
 		'40 turtles' : a group of 40 turtles
 		'40 turtles' transient true
@@ -24,8 +29,3 @@ using graphics, turtle
 			'distance' + random (STD-HEIGHT - 2 × 'distance')
 		}
 		panel coordinate 'point' to turtle coordinate
-		
-	'turtle space' : a turtle space in (a graphics window)
-
-repeat 20 times
-	star explosion in 'turtle space'
