@@ -4,14 +4,16 @@ public class AssignmentStatement implements Expression {
 
     protected final String variableName;
     public final Expression expression;
+    int lineNumber;
 
-    public AssignmentStatement(String name, Expression expression) {
+    public AssignmentStatement(String name, Expression expression, int lineNumber) {
         variableName = name;
         this.expression = expression;
+        this.lineNumber = lineNumber;
     }
 
     @Override
-    public Object evaluate(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws ReturnException, InterruptedException, RemixdException {
         Object result;
         // Blocks get assigned as they are. They are evaluated with do.
         if (expression instanceof Block block) {

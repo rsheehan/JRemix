@@ -40,10 +40,16 @@ functionSignature	: sigPart sigPart+
 					| singleWord
 					;
 
+exceptionHandler	: COLON exceptions EOL? blockOfStatements ;
+
+exceptions			: stringConstant (COMMA stringConstant)* ; // e.g. VAR-NOT-FOUND, FUNCTION-NOT-FOUND
+
+stringConstant		: CONSTANT | string ;
+
 singleWord			: WORD ;
 
 sigPart				: WORD						# sigWord
- 					| (IDENTIFIER | LPAREN IDENTIFIER RPAREN )	# sigParam
+ 					| (IDENTIFIER | LPAREN IDENTIFIER RPAREN)	# sigParam
 					| LBLOCK IDENTIFIER RBLOCK	# sigBlock
 					;
 
@@ -78,7 +84,7 @@ methodSigPart		: WORD						# methSigWord
 					| LBLOCK IDENTIFIER RBLOCK	# methSigBlock
 					;
 
-blockOfStatements	: LBLOCK statement* RBLOCK ;
+blockOfStatements	: LBLOCK statement* RBLOCK (EOL+ exceptionHandler)? ;
 
 statement			: assignmentStatement	# assStatement	// label not used
 					| setterStatement		# setStatement

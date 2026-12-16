@@ -23,21 +23,27 @@ using LIB
 			a
 		… expected "function"
 
--		"variable in named library using block"
--			'A' ; should not exist here
--		… expected null
+		"variable in named library using block"
+			'A' ; should not exist here
+		: VAR-NOT-FOUND
+			'line number'
+		… expected 27
 	}
 ↲
--"TOP-LEVEL" \n
--test {
--	"function call at top-level"
--		a ; does not exist
--	… expected null
--
--	"variable at top-level"
--		'A'
--	… expected null
--}
+"TOP-LEVEL" \n
+test {
+	"function call at top-level"
+		a ; does not exist
+	: FUNCTION-NOT-FOUND
+		3321
+	… expected 3321
+
+	"variable at top-level"
+		'A'
+	: VAR-NOT-FOUND
+		'message'
+	… expected "A"
+}
 ↲
 LIB2 : library
 	'A' : 1

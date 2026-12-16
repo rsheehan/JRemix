@@ -17,6 +17,7 @@ public class RemixdErrorListener extends BaseErrorListener {
                             int line, int charPositionInLine,
                             String msg, RecognitionException e) {
         if (errorCount++ == 0) { // on the first error
+            RemixdPrepareRun.addError();
             if (!RemixdCompletions.isCompleting()) {
                 System.err.println("\nInterpreter Error");
                 System.err.println("⎺⎺⎺⎺⎺⎺⎺⎺⎺⎺⎺ ⎺⎺⎺⎺⎺");

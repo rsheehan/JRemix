@@ -16,7 +16,7 @@ public class RemixdExtendedObjectExpression extends RemixdObjectExpression {
       merges the methodTables (with extended overwriting original)
      */
     @Override
-    public RemixdObject evaluate(Context definingContext) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public RemixdObject evaluate(Context definingContext) throws ReturnException, InterruptedException, RemixdException {
         RemixdObject remixdObject = (RemixdObject) originalObject.evaluate(definingContext);
         String existingType = remixdObject.typeName();
         // change libstack of original object to be the current context libstack

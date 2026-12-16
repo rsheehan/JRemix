@@ -18,6 +18,8 @@ public class Block implements Expression {
     /** The main level statements. */
     protected List<Expression> statements = new ArrayList<>();
 
+    protected RemixdExceptionExpression exception = null;
+
     /** The block's context. */
     protected Context blockContext = null;
 
@@ -53,41 +55,57 @@ public class Block implements Expression {
         statements.add(statement);
     }
 
+    public void setException(RemixdExceptionExpression exception) {
+        this.exception = exception;
+    }
+
     @Override
-    public Object evaluate(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws ReturnException, InterruptedException, RemixdException {
         Object result = RemixdNull.value();
         if (blockContext != null) { // anonymous block, use its blockContext
             context = blockContext;
         }
         Iterator<Expression> iterator = statements.iterator();
-        while (iterator.hasNext()) {
-            Expression expression = iterator.next();
-            if (expression instanceof RedoStatement) {
-                // pause in case the program gets interrupted
-                RemixdSwingWorker remixRunner = RemixdApp.currentSwingWorker;
-                if (remixRunner != null && remixRunner.isCancelled())
-                    throw new InterruptedException();
-                iterator = statements.iterator();
-                continue;
-            }
-            if (expression instanceof ReturnStatement) {
-                Object returnValue = expression.evaluate(context);
-                if (context.returnHigher() || blockContext != null) {
-                    throw new ReturnException(returnValue);
+        try {
+            while (iterator.hasNext()) {
+                Expression expression = iterator.next();
+                if (expression instanceof RedoStatement) {
+                    // pause in case the program gets interrupted
+                    RemixdSwingWorker remixRunner = RemixdApp.currentSwingWorker;
+                    if (remixRunner != null && remixRunner.isCancelled())
+                        throw new InterruptedException();
+                    iterator = statements.iterator();
+                    continue;
                 }
-                return expression.evaluate(context);
-            }
-            try {
-                result = expression.evaluate(context); // block returns here
-            } catch (ReturnException exception) {
-                if (context.returnHigher() || blockContext != null) {
-                    throw exception;
-                } else {
-                    return exception.getReturnValue();
+                if (expression instanceof ReturnStatement) {
+                    Object returnValue = expression.evaluate(context);
+                    if (context.returnHigher() || blockContext != null) {
+                        throw new ReturnException(returnValue);
+                    }
+                    return returnValue; //expression.evaluate(context);
                 }
-            } catch (NullPointerException _) {
-                return null;
+                try {
+                    result = expression.evaluate(context); // block returns here
+                } catch (ReturnException exception) {
+                    if (context.returnHigher() || blockContext != null) {
+                        throw exception;
+                    } else {
+                        return exception.getReturnValue();
+                    }
+                } catch (NullPointerException _) {
+                    return null;
+                }
             }
+        } catch (Exception exFromJava) {
+            if (exception != null) {
+                RemixdExceptionHandler exceptionHandler = exception.evaluate(context);
+                if (exceptionHandler.isExceptionHandled(exFromJava)) {
+                    // The exception handler has its own context with
+                    // file name, message and line number
+                    return exceptionHandler.evaluate(new Context(context, false));
+                }
+            } // otherwise just throw from Java as usual
+            throw exFromJava;
         }
         return result;
     }
@@ -108,6 +126,7 @@ public class Block implements Expression {
         copy.statements = new ArrayList<>(statements);
         if (blockContext != null)
             copy.blockContext = blockContext.copy();
+        copy.setException(exception);
         return copy;
     }
 

@@ -11,7 +11,7 @@ public class RemixdMapExpression implements Expression {
     }
 
     @Override
-    public RemixdMap evaluate(Context context) throws InterruptedException, VarNotFoundException, FunctionNotFoundException, ReturnException {
+    public RemixdMap evaluate(Context context) throws InterruptedException, ReturnException, RemixdException {
         RemixdMap mapValues = new RemixdMap();
         for (Map.Entry<Expression, Expression> entry : mapExpressions.entrySet()) {
             String key = entry.getKey().evaluate(context).toString();

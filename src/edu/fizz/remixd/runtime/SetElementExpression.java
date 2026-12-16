@@ -23,7 +23,7 @@ public class SetElementExpression implements Expression {
     }
 
     @Override
-    public Object evaluate(Context context) throws InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws InterruptedException, RemixdException {
         Object value = null;
 
         // don't evaluate the expression if it is a block
@@ -46,7 +46,7 @@ public class SetElementExpression implements Expression {
         Object listMap = null;
         try {
             listMap = context.retrieve(listName, false);
-        } catch (VarNotFoundException _) {
+        } catch (RemixdException _) {
         }
         try {
             if (listMap == null || // nothing stored in the ListMap yet
@@ -80,7 +80,7 @@ public class SetElementExpression implements Expression {
     /*
      Makes a list from this point on for all of the listIndexes and eventually assigns the value.
      */
-    private RemixdList makeList(Context context, int index, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, VarNotFoundException, FunctionNotFoundException {
+    private RemixdList makeList(Context context, int index, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, RemixdException {
         RemixdList list = new RemixdList(Collections.nCopies(index, null));
         if (listIndexes.isEmpty()) { // end of indexes so store the value
             list.set(index - 1, value);
@@ -102,7 +102,7 @@ public class SetElementExpression implements Expression {
     /*
      Makes a map from this point on for all of the listIndexes and eventually assigns the value.
     */
-    private RemixdMap makeMap(Context context, String key, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, VarNotFoundException, FunctionNotFoundException {
+    private RemixdMap makeMap(Context context, String key, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, RemixdException {
         RemixdMap map = new RemixdMap();
         if (listIndexes.isEmpty()) { // end of indexes so store the value
             map.put(key, value);
@@ -121,7 +121,7 @@ public class SetElementExpression implements Expression {
         return map;
     }
 
-    private void setListComponentValue(Context context, RemixdList list, int index, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, VarNotFoundException, FunctionNotFoundException {
+    private void setListComponentValue(Context context, RemixdList list, int index, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, RemixdException {
         while (list.size() < index)
             list.add(null);
         if (listIndexes.isEmpty()) { // end of indexes so store the value
@@ -153,7 +153,7 @@ public class SetElementExpression implements Expression {
         }
     }
 
-    private void setMapComponentValue(Context context, HashMap map, String key, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, VarNotFoundException, FunctionNotFoundException {
+    private void setMapComponentValue(Context context, HashMap map, String key, ArrayList listIndexes, Object value) throws InterruptedException, ReturnException, RemixdException {
         if (listIndexes.isEmpty()) {
             map.put(key, value);
         } else { // more indexes to go

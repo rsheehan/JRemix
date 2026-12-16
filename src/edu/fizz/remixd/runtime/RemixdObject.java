@@ -10,7 +10,7 @@ public class RemixdObject implements RemixdComplexType {
     /*
      * These variables are added to when the initBlock is evaluated in RemixdObjectExpression
      */
-    private Context objectContext = new Context();
+    protected Context objectContext = new Context();
     protected MethodTable methodTable;
 
     public RemixdObject() {
@@ -34,7 +34,7 @@ public class RemixdObject implements RemixdComplexType {
         return objectContext;
     }
 
-    public void instanceAssign(String name, Object value) throws VarNotFoundException, FunctionNotFoundException {
+    public void instanceAssign(String name, Object value) throws RemixdException {
         objectContext.assign(name, value);
     }
 
@@ -67,7 +67,7 @@ public class RemixdObject implements RemixdComplexType {
         if (method != null) {
             try {
                 return sb.append(method.execute(methodContext)).toString();
-            } catch (ReturnException | InterruptedException | VarNotFoundException | FunctionNotFoundException e) {
+            } catch (ReturnException | InterruptedException | RemixdException e) {
                 throw new RuntimeException(e);
             }
         } else {

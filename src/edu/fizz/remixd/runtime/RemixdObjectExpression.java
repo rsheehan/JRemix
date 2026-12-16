@@ -31,7 +31,7 @@ public class RemixdObjectExpression implements Expression {
     /* Just evaluates and stores the instance variables
      * in the object context. */
     @Override
-    public RemixdObject evaluate(Context definingContext) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public RemixdObject evaluate(Context definingContext) throws ReturnException, InterruptedException, RemixdException {
         RemixdObject remixdObject = new RemixdObject(definingContext, methodTable);
         for (Expression statement : initBlock.statements) {
             FieldAssignmentStatement assStmnt = (FieldAssignmentStatement) statement;

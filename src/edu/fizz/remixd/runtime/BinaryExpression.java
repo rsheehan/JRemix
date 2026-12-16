@@ -3,6 +3,8 @@ package edu.fizz.remixd.runtime;
 import java.util.ArrayList;
 import java.util.Map;
 
+import static edu.fizz.remixd.runtime.RemixdExceptionHandler.binaryExpression;
+
 public class BinaryExpression implements Expression {
 
     private final Expression first;
@@ -30,7 +32,7 @@ public class BinaryExpression implements Expression {
      * The "=" and "!=" can also deal other types.
      */
     @Override
-    public Object evaluate(Context context) throws InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws InterruptedException, RemixdException {
         Object val1;
         Object val2;
         try {
@@ -147,9 +149,11 @@ public class BinaryExpression implements Expression {
                 };
             } else throw new RuntimeException();
         } catch (RuntimeException e) {
-            Runtime.showErrorPosition(fileName, lineNumber, -1);
-            System.err.printf("Error in binary expression: %s : %s %s %s.%n", this, val1, operator, val2);
-            return false;
+            String message = val1.toString() + " " + operator + " " + val2.toString();
+            throw new RemixdException(fileName, message, lineNumber, binaryExpression);
+//            Runtime.showErrorPosition(fileName, lineNumber, -1);
+//            System.err.printf("Error in binary expression: %s : %s %s %s.%n", this, val1, operator, val2);
+//            return false;
         }
     }
 

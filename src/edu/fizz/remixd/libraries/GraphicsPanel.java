@@ -56,7 +56,7 @@ public class GraphicsPanel extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 try {
                     action.evaluate(null); // should use the block context, so block is anonymous
-                } catch (ReturnException | InterruptedException | VarNotFoundException | FunctionNotFoundException ex) {
+                } catch (ReturnException | InterruptedException | RemixdException ex) {
                     throw new RuntimeException(ex);
                 }
             }
@@ -74,8 +74,7 @@ public class GraphicsPanel extends JPanel {
                 new Thread(() -> {
                     try {
                         action.evaluate(null);
-                    } catch (ReturnException | InterruptedException | VarNotFoundException |
-                             FunctionNotFoundException ex) {
+                    } catch (ReturnException | InterruptedException | RemixdException ex) {
                         throw new RuntimeException(ex);
                     }
                 }).start();
@@ -95,8 +94,7 @@ public class GraphicsPanel extends JPanel {
                 new Thread(() -> {
                     try {
                         action.evaluate(null);
-                    } catch (InterruptedException | VarNotFoundException |
-                             FunctionNotFoundException ex) {
+                    } catch (InterruptedException | RemixdException ex) {
                         System.err.println("Exception in mouse down handler: " + ex);
                     } catch (ReturnException _) {}
                 }).start();

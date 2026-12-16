@@ -1,0 +1,60 @@
+LIB : library
+	a function :
+		22
+
+	make an object :
+		create
+			'x' : 3
+			'y' : 4
+
+			getters
+				'x', 'y'
+			setter
+				'y'
+
+			MY method one :
+				'z' : 3 + 4
+				'z' + a function
+
+using LIB
+	'O' : make an object
+
+	test {
+		"Inside library use method with lib call"
+			'O' method one
+		… expected 29
+
+		"Inside library use lib call"
+			a function
+		… expected 22
+	}
+↲
+
+test {
+	"Outside lib use method with lib call"
+		'O' method one
+	… expected 29
+	
+	"Getting instance var"
+		'O' x
+	… expected 3
+	
+	"Setting and getting instance var"
+		'O' y 8
+		'O' y
+	… expected 8
+	
+	"Calling function in lib when not in lib"
+		a function ; doesn't work
+	: FUNCTION-NOT-FOUND
+		"Not found"
+	… expected "Not found"
+}
+↲
+do
+	a function ; doesn't work
+: FUNCTION-NOT-FOUND
+	"WOW, it works!" ↲
+	"file name: ", 'file name' ↲
+	"line number: ", 'line number' ↲
+	"message: ", 'message' ↲

@@ -6,6 +6,8 @@ import java.util.Collections;
 import java.util.ListIterator;
 import java.util.Stack;
 
+import static edu.fizz.remixd.runtime.RemixdExceptionHandler.functionNotFound;
+
 /*
  * With multiple function names I should really change this as the function call only
  * uses one of the names. We don't have to extend FunctionName anymore.
@@ -43,7 +45,7 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
     }
 
     @Override
-    public Object evaluate(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws ReturnException, InterruptedException, RemixdException {
 
         /*
          Need to check the methodTable for a corresponding method.
@@ -108,9 +110,9 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
         if (function == null) {
             String readable = routineName;
             readable = readable.replace("⫾", "()");
-            Runtime.showErrorPosition(fileName, lineNumber, lineOffset);
-            Runtime.showErrorMessage("Function \"" + readable + "\" does not exist or is a method with a null receiver");
-            throw new FunctionNotFoundException();
+//            Runtime.showErrorPosition(fileName, lineNumber, lineOffset);
+            String message = "'" + readable + "' does not exist or is a method with a null receiver";
+            throw new RemixdException(fileName, message, lineNumber, functionNotFound);
         }
         Context functionContext = new Context(context, function.isTransparent());
         while (!library.equals(inCallLibStack.peek())) { // to enforce lexical scoping of functions in libraries
@@ -128,7 +130,7 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
     we add the parameters to this.
     Any local variables also go into the functionContext not the callingContext
      */
-    private Object executeFunctionOrMethod(Function routine, Context functionContext) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    private Object executeFunctionOrMethod(Function routine, Context functionContext) throws ReturnException, InterruptedException, RemixdException {
         Context callingContext = functionContext.parentContext;
         for (int i = 0; i < routine.numArgs(); i++) {
             String formal = routine.getArgument(i);
@@ -199,9 +201,7 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
         try {
             result = routine.execute(functionContext);
         } catch (ClassCastException e) {
-            Runtime.showErrorPosition(fileName, lineNumber, lineOffset);
-            Runtime.showErrorMessage("Parameter error calling \"" + this + "\"");
-            throw new VarNotFoundException();
+            throw new RemixdException(fileName, e.getMessage(), lineNumber, functionNotFound);
         }
         if (result == null)
             result = RemixdNull.value();

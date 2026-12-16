@@ -1,0 +1,36 @@
+"Playing with libraries\n" ↲
+- Playing with libraries -
+
+LIB1 : library
+	C : 12
+
+using LIB1
+	test {
+		"Simple lib constant"
+			C
+		… expected 12
+	}
+
+LIB2 : library
+	C : 97
+
+using LIB2
+	test {
+		"another"
+			C
+		… expected 97
+	}
+↲
+using LIB2, LIB1
+	test {
+		"Two libs choose last"
+			C
+		… expected 12
+	}
+↲
+using LIB1, LIB2
+	test {
+		"Two libs reversed"
+			C
+		… expected 97
+	}

@@ -2,6 +2,10 @@ package edu.fizz.remixd.runtime;
 
 //import edu.fizz.remixd.editor.RemixEditor;
 
+import edu.fizz.remixd.editor.RemixdPrepareRun;
+
+import static edu.fizz.remixd.runtime.RemixdExceptionHandler.variableNotFound;
+
 public class ConstantValueExpression implements Expression, NamedExpression {
 
     String constantName;
@@ -25,7 +29,7 @@ public class ConstantValueExpression implements Expression, NamedExpression {
     }
 
     @Override
-    public Object evaluate(Context context) throws VarNotFoundException {
+    public Object evaluate(Context context) throws RemixdException{
         LibraryExpression library;
         LibraryExpression previousMatchingLibrary = null;
         Object result = null;
@@ -44,16 +48,15 @@ public class ConstantValueExpression implements Expression, NamedExpression {
                 } else { // existing match
                     // TODO could do a better check for equality than the name
                     if (!previousMatchingLibrary.getLibName().equals(library.getLibName())) {
-                        System.err.format("Warning: Constant \"%s\" has multiple values.%n", constantName);
+                        System.err.println("Warning: Constant with multiple values");
+                        System.err.printf("\"%s\" in file: \"%s\" line %d%n", constantName, RemixdPrepareRun.getFileName(), lineNumber);
                     }
                 }
                 previousMatchingLibrary = library;
             }
         }
         if (result == null) {
-            Runtime.showErrorPosition(context.getFileWindowREPL(), lineNumber, -1);
-            Runtime.showErrorMessage("Error: Constant " + constantName + " has no value");
-            throw new VarNotFoundException(); // sort of
+            throw new RemixdException(context.getFileWindowREPL(), constantName, lineNumber, variableNotFound); // sort of
         }
         return result;
     }

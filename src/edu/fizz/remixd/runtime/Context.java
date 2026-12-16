@@ -7,6 +7,8 @@ import edu.fizz.remixd.editor.RemixdPrepareRun;
 import java.util.HashMap;
 import java.util.Stack;
 
+import static edu.fizz.remixd.runtime.RemixdExceptionHandler.variableNotFound;
+
 public class Context {
     /* A context may be linked back to the parent to go searching for reference variables. */
     protected Context parentContext = null;
@@ -86,7 +88,7 @@ public class Context {
     Now need to determine if the context is an anonymous block.
     If so the assignment is only in the local anonymous context.
      */
-    public void assign(String varName, Object value) throws VarNotFoundException, FunctionNotFoundException {
+    public void assign(String varName, Object value) throws RemixdException {
         if (varName.startsWith("#")) {
             /*
             This is where I need to deal with a listMap element reference.
@@ -113,7 +115,7 @@ public class Context {
         }
     }
 
-    public Object retrieve(String varName, boolean formalReference) throws VarNotFoundException, FunctionNotFoundException {
+    public Object retrieve(String varName, boolean formalReference) throws RemixdException {
         Object result;
         if (varName.startsWith("#")) {
             /*
@@ -138,7 +140,7 @@ public class Context {
         } else {
             result = variables.get(varName);
             if (result == null && !formalReference) {
-                throw new VarNotFoundException();
+                throw new RemixdException(getFileWindowREPL(), varName, 0, variableNotFound);
             }
         }
         return result;

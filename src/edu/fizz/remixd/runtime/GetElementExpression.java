@@ -29,14 +29,14 @@ public class GetElementExpression implements Expression {
     }
 
     @Override
-    public Object evaluate(Context context) throws InterruptedException, ReturnException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws InterruptedException, ReturnException, RemixdException {
         if (originalContext != null)
             context = originalContext; // must be passed as a reference parameter
         Object id;
         Object listOrMapPart = null;
         try {
             listOrMapPart = context.retrieve(listName, false);
-        } catch (VarNotFoundException _) {
+        } catch (RemixdException _) {
         }
         if (listOrMapPart instanceof SafeRemixdList ||
                 listOrMapPart instanceof ArrayList<?> ||

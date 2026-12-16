@@ -29,6 +29,7 @@ public class RemixdPrepareRun {
     public volatile static Context REPLContext; // context when in interactive area
 
     private static String fileName; // only one file can be parsed at a time
+    private static int errorCount = 0;
 
     /**
      * Load the libName library.
@@ -65,7 +66,8 @@ public class RemixdPrepareRun {
     public static Object runText(String fileName, String programText) {
         EvalVisitor eval = new EvalVisitor(fileName);
         final ParseTree tree = processParse(programText);
-
+        if (tree == null)
+            return null;
         LibraryExpression programLib = (LibraryExpression)eval.visit(tree);
         Object result = Runtime.runProgram(programLib, fileName);
         // before finishing collect variables from the context to
@@ -110,7 +112,15 @@ public class RemixdPrepareRun {
         final RemixdErrorListener listener = new RemixdErrorListener();
         parser.addErrorListener(listener);
         // parse
-        return parser.program();
+        errorCount = 0;
+        ParseTree parseTree = parser.program();
+        if (!RemixdCompletions.isCompleting() && errorCount > 0)
+            parseTree = null;
+        return parseTree;
+    }
+
+    public static void addError() {
+        errorCount++;
     }
 
     public static void setFileName(String fileName) {

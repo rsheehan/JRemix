@@ -13,14 +13,14 @@ public class RefParameter {
      * The assumption is that the originalContext is the
      * defining context.
      */
-    public Object getRefValue() throws VarNotFoundException, FunctionNotFoundException {
+    public Object getRefValue() throws RemixdException {
         return originalContext.retrieve(nameInContext, false);
     }
 
     /*
      * Always assign to the original context.
      */
-    public void assignRefValue(Object value) throws VarNotFoundException, FunctionNotFoundException {
+    public void assignRefValue(Object value) throws RemixdException {
         originalContext.assign(nameInContext, value);
     }
 

@@ -3,11 +3,11 @@ package edu.fizz.remixd.runtime;
 public class FieldAssignmentStatement extends AssignmentStatement {
 
     public FieldAssignmentStatement(String name, Expression expression) {
-        super(name, expression);
+        super(name, expression, 0);
     }
 
     @Override
-    public Object evaluate(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws ReturnException, InterruptedException, RemixdException {
         Object result;
         // Blocks get assigned as they are. They are evaluated with do.
         if (expression instanceof Block block) {

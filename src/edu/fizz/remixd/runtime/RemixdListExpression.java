@@ -9,7 +9,7 @@ public class RemixdListExpression implements Expression {
     }
 
     @Override
-    public RemixdList<Expression> evaluate(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public RemixdList<Expression> evaluate(Context context) throws ReturnException, InterruptedException, RemixdException {
         RemixdList<Expression> listValues = new RemixdList<>();
         if (listExpressions != null) {
             for (Object item : listExpressions) {

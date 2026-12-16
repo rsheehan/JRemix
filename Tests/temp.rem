@@ -5,16 +5,32 @@ LIB1 : library
 	C : 12
 
 using LIB1
-	C ↲
+	test {
+		"Simple lib constant"
+			C
+		… expected 12
+	}
 
 LIB2 : library
 	C : 97
 
 using LIB2
-	C ↲
-
+	test {
+		"another"
+			C
+		… expected 97
+	}
+↲
 using LIB2, LIB1
-	C ↲
-
-LIB1 ↲
-LIB2 ↲
+	test {
+		"Two libs choose last"
+			C
+		… expected 12
+	}
+↲
+using LIB1, LIB2
+	test {
+		"Two libs reversed"
+			C
+		… expected 97
+	}

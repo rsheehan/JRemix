@@ -7,7 +7,17 @@ import edu.fizz.remixd.editor.RemixdPrepareRun;
 
 import java.util.*;
 
+import static edu.fizz.remixd.runtime.RemixdExceptionHandler.*;
+
 public class BuiltInFunctionsLibrary extends LibraryExpression {
+
+    public BuiltInFunctionsLibrary() {
+        constantTable.put("EXCEPTION", exception);
+        constantTable.put("FUNCTION-NOT-FOUND", functionNotFound);
+        constantTable.put("VAR-NOT-FOUND", variableNotFound);
+        constantTable.put("CONSTANT-REASSIGNMENT", constantReassignment);
+        constantTable.put("BINARY-EXPRESSION", binaryExpression);
+    }
 
     /** A terminating quit function. */
     public static final class QuitFunction extends Function {
@@ -21,7 +31,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             );
         }
 
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             String message = context.retrieve("message", false).toString();
             System.err.println(message);
             System.exit(1);
@@ -41,7 +51,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             );
         }
 
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Object object = context.retrieve("object", false);
             System.out.println(object);
             return null;
@@ -60,7 +70,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             );
         }
 
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             String string = context.retrieve("string", false).toString();
             return (int) string.charAt(0);
         }
@@ -78,7 +88,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             );
         }
 
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Object value = context.retrieve("keycode", false);
             int integer = ((Number)value).intValue();
             return Character.toString(integer);
@@ -98,7 +108,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             );
         }
         @Override
-        public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             String filename = context.retrieve("file-name", false).toString();
             LibraryExpression included;
             boolean completing = RemixdCompletions.isCompleting();
@@ -166,7 +176,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Object original = context.retrieve("original", false);
             return copy(original);
         }
@@ -207,7 +217,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             );
         }
 
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Object value = context.retrieve("value", false);
             return getType(value);
         }
@@ -236,7 +246,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Object value = context.retrieve("value", false);
             String typeString = (String)context.retrieve("type-string", false);
             if ((value instanceof Long || value instanceof Double) && typeString.equals("number"))
@@ -277,7 +287,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             );
         }
 
-        public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             Object blockStatement = context.retrieve("block", false);
             if (blockStatement instanceof Block block) {
                 return block.evaluate(context);
@@ -335,7 +345,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
                     bodyContext.variables.putAll(map);
                 }
                 return body.evaluate(callContext);
-            } catch (VarNotFoundException | FunctionNotFoundException e) {
+            } catch (RemixdException e) {
                 throw new RuntimeException(e);
             }
         }
@@ -354,7 +364,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             );
         }
 
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             String question = context.retrieve("question", false).toString();
             return RemixdApp.replPanel.inputQuestion(question);
         }
@@ -373,7 +383,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
             );
         }
 
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Object value = context.retrieve("value", false);
             publish(value);
             return RemixdNull.value();
@@ -400,7 +410,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         /* The condition can be either a boolean expression or a block which returns one. */
-        public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             Object condition = context.retrieve("condition", false);
             if (condition instanceof Block) {
                 condition = ((Block)condition).evaluate(context);
@@ -427,7 +437,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         /* The condition can be either a boolean expression or a block which returns one. */
-        public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             Object condition = context.retrieve("condition", false);
             if (condition instanceof Block) {
                 condition = ((Block)condition).evaluate(context);
@@ -457,7 +467,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Iterator<?> execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Iterator<?> execute(Context context) throws RemixdException {
             Iterator<?> iterator = null;
             Object listMapOrString = context.retrieve("list", false);
             if (listMapOrString instanceof SafeRemixdList safeList)
@@ -506,7 +516,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Iterator<?> iterator = (Iterator<?>)context.retrieve("iterator", false);
             Object result = null;
             try {
@@ -532,7 +542,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Boolean execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Boolean execute(Context context) throws RemixdException {
             Iterator<?> iterator = (Iterator<?>)context.retrieve("iterator", false);
             return !iterator.hasNext();
         }
@@ -553,7 +563,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public RangeExpression execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public RangeExpression execute(Context context) throws RemixdException {
             long start = ((Number)context.retrieve("start", false)).longValue();
             long finish = ((Number)context.retrieve("finish", false)).longValue();
             return new RangeExpression(start, finish);
@@ -574,7 +584,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public String execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public String execute(Context context) throws RemixdException {
             Object first = context.retrieve("first", false);
             Object second = context.retrieve("second", false);
             return first.toString() + second.toString();
@@ -597,7 +607,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Object object = context.retrieve("sequence", false);
             int index = ((Long) context.retrieve("index", false)).intValue();
             //noinspection rawtypes
@@ -647,7 +657,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Object value = context.retrieve("value", false);
             @SuppressWarnings ("unchecked")
             Object listOrBlock = context.retrieve("list", false);
@@ -677,7 +687,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws RemixdException {
             Object value = context.retrieve("function block", false);
             if (value instanceof Block block) {
                 if (!block.statements.isEmpty()) {
@@ -709,7 +719,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Long execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Long execute(Context context) throws RemixdException {
             long length = 0;
             Object object = context.retrieve("list", false);
             if (object instanceof List<?> list) { // includes RangeExpressions
@@ -718,8 +728,8 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
                 length = string.length();
             } else if (object instanceof Map<?,?> map) {
                 length = map.size();
-            } else if (object instanceof RangeExpression range) {
-                length = range.size();
+//            } else if (object instanceof RangeExpression range) {
+//                length = range.size();
             } else if (object instanceof byte[] array) {
                 length = array.length;
             } else if (object instanceof Block block) {
@@ -743,7 +753,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public SafeRemixdList execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public SafeRemixdList execute(Context context) throws RemixdException {
              RemixdList original = (RemixdList) context.retrieve("list", false);
             return new SafeRemixdList(original);
         }
@@ -764,7 +774,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws VarNotFoundException, FunctionNotFoundException, InterruptedException, ReturnException {
+        public Object execute(Context context) throws InterruptedException, ReturnException, RemixdException {
             Block blockToLock = (Block) context.retrieve("block", false);
             Object result = null;
             synchronized (lockObject) {
@@ -787,7 +797,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Long execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Long execute(Context context) throws RemixdException {
             long max = (Long)context.retrieve("max", false);
             return Math.round(Math.random() * (max - 1)) + 1;
         }
@@ -805,7 +815,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Double execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Double execute(Context context) throws RemixdException {
             double d = 0;
             Object value = context.retrieve("number", false);
             if (value instanceof Double)
@@ -829,7 +839,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Double execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Double execute(Context context) throws RemixdException {
             double d = 0;
             double p = 0;
             Object value = context.retrieve("number", false);
@@ -859,7 +869,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Double execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Double execute(Context context) throws RemixdException {
             double d = 0;
             Object value = context.retrieve("number", false);
             if (value instanceof Double)
@@ -882,7 +892,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Double execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Double execute(Context context) throws RemixdException {
             double d = 0;
             Object value = context.retrieve("number", false);
             if (value instanceof Double)
@@ -905,7 +915,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Double execute(Context context) throws VarNotFoundException, FunctionNotFoundException {
+        public Double execute(Context context) throws RemixdException {
             double y = 0;
             double x = 0;
             Object value = context.retrieve("change-y", false);
@@ -935,7 +945,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             double seconds = ((Number) context.retrieve("time", false)).doubleValue();
             Thread.sleep((int)(seconds * 1000));
             return null;
@@ -1032,7 +1042,7 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
 
         // TODO: add some of the keywords too
         @Override
-        public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             Object what = context.retrieve("what", false);
             StringBuilder helpSB = new StringBuilder();
             if (what instanceof String whatString) {

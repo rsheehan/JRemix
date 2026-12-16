@@ -26,7 +26,7 @@ LIB2 : library
 			'age' : 'age'
 
 			ME to string :
-				'name' ⊕ ", " ⊕ 'age' ⊕ " years old"
+				'name' ⊕ ", " ⊕ 'age' ⊕ " years old - lib2"
 
 LIB3 : library
 
@@ -62,7 +62,7 @@ using LIB2
 		"Method call same signature different library"
 			'result' : (name "Peter" age 50) to string
 			'result'
-		… expected "Peter, 50 years old"
+		… expected "Peter, 50 years old - lib2"
 	}
 ↲
 
@@ -83,16 +83,18 @@ using LIB3
 ↲. "Outside" ↲
 "'X': ", 'X', " should be 32\n" ↲
 
--test {
--	"Calling function out of scope."
--		3 plus 8
--	... expected null
--}
+test {
+	"Calling function out of scope."
+		3 plus 8
+	: FUNCTION-NOT-FOUND
+		"no plus"
+	… expected "no plus"
+}
 
 ↲
 using LIB1, LIB2
 	test {
 		"Calling a method from a second library."
 			(name "Robert" age 65) to string
-		... expected "Robert, 65 years old"
+		… expected "Robert, 65 years old - lib2"
 	}

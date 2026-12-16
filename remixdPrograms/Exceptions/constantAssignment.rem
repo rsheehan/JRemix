@@ -1,0 +1,30 @@
+- Ignoring warnings by default.
+
+ABC : 1
+ABC ↲
+
+- error here
+-ABC : 2
+
+LIB : library
+	ABC : 3
+	ABC ↲
+
+ABC ↲
+
+using LIB
+	ABC : 4 ; this now produces an error as it should
+
+ABC ↲
+
+=
+To make the following work I need to allow constant assignments in anonymous blocks
+from the top-level or a library level.
+=
+
+-do
+-	ABC : 3 
+-: CONSTANT-REASSIGNMENT
+-	'file name' ↲
+-	'message' ↲
+-	'line number' ↲

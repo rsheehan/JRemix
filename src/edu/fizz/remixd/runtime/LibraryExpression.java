@@ -32,7 +32,7 @@ public class LibraryExpression implements Expression {
     // Functions available in this library.
     private final LinkedHashMap<String, Function> functionTable = new LinkedHashMap<>();
     // Constants available in this library.
-    private final LinkedHashMap<String, Object> constantTable = new LinkedHashMap<>();
+    final LinkedHashMap<String, Object> constantTable = new LinkedHashMap<>();
     // Variable names available in this library.
     private final Set<VarNameAndPos> variableTable = new HashSet<>();
 
@@ -233,7 +233,7 @@ public class LibraryExpression implements Expression {
     }
 
     @Override
-    public Object evaluate(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws ReturnException, InterruptedException, RemixdException {
         // The result of the expression is just itself if this is a true library.
         // Otherwise it is the result of the last statement in the block.
         // Now that libraries can include statements they must be executed here

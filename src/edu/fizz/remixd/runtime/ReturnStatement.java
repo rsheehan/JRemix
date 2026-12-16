@@ -9,7 +9,7 @@ public class ReturnStatement implements Expression {
     }
 
     @Override
-    public Object evaluate(Context context) throws InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws InterruptedException, RemixdException {
         if (returnExpression != null) {
             try {
                 return returnExpression.evaluate(context);

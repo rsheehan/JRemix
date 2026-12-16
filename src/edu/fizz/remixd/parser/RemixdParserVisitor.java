@@ -77,6 +77,24 @@ public interface RemixdParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitFunctionSignature(RemixdParser.FunctionSignatureContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link RemixdParser#exceptionHandler}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitExceptionHandler(RemixdParser.ExceptionHandlerContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link RemixdParser#exceptions}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitExceptions(RemixdParser.ExceptionsContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link RemixdParser#stringConstant}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitStringConstant(RemixdParser.StringConstantContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link RemixdParser#singleWord}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

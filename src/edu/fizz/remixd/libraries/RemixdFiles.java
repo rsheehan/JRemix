@@ -59,7 +59,7 @@ public class RemixdFiles extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             String fileName = (String)context.retrieve("name", false);
             String result;
             try {
@@ -86,7 +86,7 @@ public class RemixdFiles extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             String data = (String)context.retrieve("contents", false);
             String fileName = (String)context.retrieve("name", false);
             try {
@@ -112,7 +112,7 @@ public class RemixdFiles extends LibraryExpression {
         }
 
         @Override
-        public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             String fileName = (String)context.retrieve("name", false);
             byte[] result;
             try {

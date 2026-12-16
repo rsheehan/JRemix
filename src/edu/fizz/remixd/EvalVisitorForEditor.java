@@ -178,7 +178,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
         String constName = ctx.CONSTANT().getText();
         LibraryExpression library = (LibraryExpression) visit(ctx.library());
         programLibIdentifiers.put(constName, library);
-        return new ConstantAssignmentStatement(constName, library);
+        return new ConstantAssignmentStatement(constName, library, 0);
     }
 
     /** USING expression (COMMA expression)* usingBlock */
@@ -201,7 +201,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
                     String varName = varValueExpression.getName();
                         try { // should really check if in REPL
                             libraryExpression = (LibraryExpression) RemixdPrepareRun.REPLContext.retrieve(varName, false);
-                        } catch (VarNotFoundException | FunctionNotFoundException _) {} // nothing
+                        } catch (RemixdException _) {} // nothing
                 }
                 if (libraryExpression == null) {
                     libraryExpression = getLibraryExpression(libExp);
@@ -245,7 +245,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
             contextForLib.addLibraryToStack(programLibrary);
             libraryExpression = (LibraryExpression) libExp.evaluate(contextForLib);
         } catch (ClassCastException | NullPointerException | ReturnException | InterruptedException |
-                 VarNotFoundException | FunctionNotFoundException _) {
+                 RemixdException _) {
         }
         return libraryExpression;
     }
@@ -272,7 +272,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
             contextForLib.addLibraryToStack(programLibrary);
             return (LibraryExpression) expression.evaluate(contextForLib);
         } catch (ClassCastException | NullPointerException | ReturnException | InterruptedException |
-                 VarNotFoundException | FunctionNotFoundException _) {}
+                 RemixdException _) {}
         return null;
     }
 
@@ -319,7 +319,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
         return new RedoStatement();
     }
 
-    /** functionSignature COLON COLON? blockOfStatements */
+    /** functionComment? functionSignature COLON COLON? EOL? blockOfStatements (EOL+ exceptionHandler)? */
     @Override
     public RemixdFunction visitFunctionDefinition(RemixdParser.FunctionDefinitionContext ctx) {
         String funcComment = null;
@@ -597,7 +597,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
         String varName = identifier(ctx.IDENTIFIER().getText());
         Expression expression = (Expression) visit(ctx.expression());
         programLibrary.addVariableWithPos(varName, ctx);
-        return new AssignmentStatement(varName, expression);
+        return new AssignmentStatement(varName, expression, 0);
     }
 
     /** CONSTANT COLON expression */
@@ -606,7 +606,7 @@ public class EvalVisitorForEditor extends RemixdParserBaseVisitor<Object> {
         String constName = ctx.CONSTANT().getText();
         Expression expression = (Expression) visit(ctx.expression());
         programLibIdentifiers.put(constName, expression);
-        return new ConstantAssignmentStatement(constName, expression);
+        return new ConstantAssignmentStatement(constName, expression, 0);
     }
 
     /** IDENTIFIER WORD+ COLON expression */

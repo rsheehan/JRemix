@@ -16,8 +16,6 @@ public class RemixdFunction extends Function {
     public RemixdFunction(List<String> names, Block block, List<String>params, List<Boolean>blockParams, boolean transparent, String comment) {
         super(names, params, blockParams, transparent, comment);
         codeBlock = block;
-//        startLine = 1;
-//        finishLine = Integer.MAX_VALUE;
     }
 
     public RemixdFunction(List<String> names, Block block, List<String>params, List<Boolean>blockParams, boolean transparent, String comment, int startLine, int finishLine) {
@@ -37,7 +35,7 @@ public class RemixdFunction extends Function {
         return startLine;
     }
 
-    public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
         return codeBlock.evaluate(context);
     }
 

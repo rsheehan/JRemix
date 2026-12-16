@@ -1,0 +1,34 @@
+- Example/possible exception handling syntax
+
+=-
+Early testing of exception functions.
+=-
+dummy function 'param' :
+	'file name' : "No file name"
+	'message' : "and no message"
+	'line number' : 0
+	"original file name: ", 'file name' ↲
+	"original message: ", 'message' ↲
+	"original line number: ", 'line number' ↲
+	↲
+	unknown function 'param'
+: FUNCTION-NOT-FOUND ; some way of indicating the type
+	- the exception handler has its own context with variables
+	- 'file name', 'message', and 'line number'
+	"Function not found exception" ↲
+	"============================" ↲
+	"file name: ", 'file name' ↲
+	"message: ", 'message' ↲
+	"line number: ", 'line number' ↲
+	
+
+dummy function 2
+↲
+error in here :
+	1 + true
+: BINARY-EXPRESSION
+	"bad binary" ↲
+
+error in here
+↲
+"The END - only appears if the errors are handled." ↲

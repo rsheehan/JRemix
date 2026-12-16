@@ -1,8 +1,15 @@
-move ME :
-	'left edge' : 'circleA' x-pos - 'circleA' radius
-	if ('left edge' < STD-WIDTH) ; ordinary move right
-		for each 'part' in (MY parts)
-			"PART ", 'part' ↲
-	… otherwise ; wrap the cloud around the window
-		for each 'part' in (MY parts)
-			change 'part' x-pos by -(STD-WIDTH + 'size')
+- Example/possible exception handling syntax
+
+- Move these to standard-lib.
+EXCEPTION : "Exception"
+FUNCTION-NOT-FOUND : "Function not found - " ⊕ EXCEPTION
+
+dummy function 'param' :
+	unknown function 'param'
+: FUNCTION-NOT-FOUND ; some way of indicating the type
+	"Function not found : \"", 'exception' data, "\"" ↲
+	"file \"", 'exception' file, "\" line: \"", 'exception' line, "\"" ↲
+	↲
+	null
+
+FUN

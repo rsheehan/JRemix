@@ -1,11 +1,15 @@
 package edu.fizz.remixd.runtime;
 
+import edu.fizz.remixd.editor.RemixdPrepareRun;
+
+import static edu.fizz.remixd.runtime.RemixdExceptionHandler.constantReassignment;
+
 public class ConstantAssignmentStatement extends AssignmentStatement {
 
     LibraryExpression libraryStoredIn = null;
 
-    public ConstantAssignmentStatement(String name, Expression expression) {
-        super(name, expression);
+    public ConstantAssignmentStatement(String name, Expression expression, int lineNumber) {
+        super(name, expression, lineNumber);
     }
 
     // When the statement is executed this is the library the constant is stored in.
@@ -17,7 +21,7 @@ public class ConstantAssignmentStatement extends AssignmentStatement {
     Constants can not be reassigned. An error message is presented to let the programmer know.
      */
     @Override
-    public Object evaluate(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws ReturnException, InterruptedException, RemixdException {
         Object existingValue;
         Object value;
 
@@ -46,15 +50,16 @@ public class ConstantAssignmentStatement extends AssignmentStatement {
 
         if (existingValue == null)
             libraryStoredIn.getConstantTable().put(variableName, value);
-        else if (existingValue.equals(value)) // && !library.equals(libraryStoredIn))
+        else if (existingValue.equals(value))
             // already constant with this value but either not stored in this library
             // or if the same value we store it over the top - does nothing
             libraryStoredIn.getConstantTable().put(variableName, value);
-        else if (library.equals(libraryStoredIn)) // already exists in this library
-            System.err.format("Error: Attempt to reassign constant \"%s\"%n", variableName);
-        else {
+        else if (libraryStoredIn.getConstantTable().get(variableName) != null) { // already exists in this library
+            throw new RemixdException(context.getFileWindowREPL(), variableName, lineNumber, constantReassignment);
+        } else {
             libraryStoredIn.getConstantTable().put(variableName, value);
-            System.err.format("Warning: New lib constant \"%s\" currently a constant in library \"%s\"%n", variableName, library.getLibName());
+            System.err.println("Warning: New library constant with same name");
+            System.err.printf("\"%s\" in file: \"%s\" line %d%n", variableName, RemixdPrepareRun.getFileName(), lineNumber);
         }
         if (value instanceof LibraryExpression newLibrary) {
             newLibrary.setCallName(variableName);

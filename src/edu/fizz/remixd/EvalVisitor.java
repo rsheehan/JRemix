@@ -148,8 +148,9 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
     @Override
     public ConstantAssignmentStatement visitLibAssignment(RemixdParser.LibAssignmentContext ctx) {
         String constName = ctx.CONSTANT().getText();
+        int lineNumber = ctx.getStart().getLine() - 1;
         LibraryExpression library = (LibraryExpression) visit(ctx.library());
-        return new ConstantAssignmentStatement(constName, library);
+        return new ConstantAssignmentStatement(constName, library, lineNumber);
     }
 
     /** USING expression (COMMA expression)* usingBlock */
@@ -222,19 +223,12 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
     public RemixdFunction visitFunctionDefinition(RemixdParser.FunctionDefinitionContext ctx) {
         int start = ctx.start.getLine() - 1;
         int finish = ctx.stop.getLine() - 1;
-        int colonPosition = 2;
         String funcComment = null;
-        if (ctx.getChild(0) instanceof RemixdParser.FunctionCommentContext) {
+        if (ctx.functionComment() != null) {
             funcComment = (String)visit(ctx.functionComment());
-            colonPosition++; // because the comment existed
         }
         FunctionName<String> funcSig = (FunctionName<String>)visit(ctx.functionSignature());
-        boolean transparent;
-        try {
-            transparent = ctx.getChild(colonPosition).getText().equals(":");
-        } catch (NullPointerException e) {
-            return null;
-        }
+        boolean transparent = (ctx.COLON().size() == 2);
         Block block = (Block)visit(ctx.blockOfStatements());
         return new RemixdFunction(
                 funcSig.getAllNames(),
@@ -274,6 +268,38 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
         }
         return funcSig;
     }
+
+    /** COLON exceptions EOL? blockOfStatements */
+    @Override
+    public RemixdExceptionExpression visitExceptionHandler(RemixdParser.ExceptionHandlerContext ctx) {
+        ArrayList<Expression> exceptions = (ArrayList<Expression>) visit(ctx.exceptions());
+        Block exceptionCode = (Block) visit(ctx.blockOfStatements());
+        return new RemixdExceptionExpression(exceptions, exceptionCode);
+    }
+
+    /** stringConstant (COMMA stringConstant)* */
+    @Override
+    public ArrayList<Expression> visitExceptions(RemixdParser.ExceptionsContext ctx) {
+        ArrayList<Expression> exceptionList = new ArrayList<>();
+        for (int i = 0; i < ctx.stringConstant().size(); i++) {
+            ParseTree node = ctx.stringConstant(i);
+            exceptionList.add((Expression) visit(node));
+        }
+        return exceptionList;
+    }
+
+    /** CONSTANT | string */
+    @Override
+    public Expression visitStringConstant(RemixdParser.StringConstantContext ctx) {
+        if (ctx.CONSTANT() != null) {
+            String constantName = ctx.CONSTANT().getText();
+            int lineNumber = ctx.getStart().getLine() - 1;
+            return new ConstantValueExpression(constantName, lineNumber);
+        } else {
+            return produceStringExpression(ctx.string().getText());
+        }
+    }
+
 
     /** CREATE createParams? LBLOCK EOL* object RBLOCK */
     @Override
@@ -480,10 +506,24 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
         return identifier(ctx.IDENTIFIER().getText());
     }
 
-    /** LBLOCK statement* RBLOCK */
+    /** LBLOCK statement* RBLOCK (EOL+ exceptionHandler)? */
     @Override
     public Block visitBlockOfStatements(RemixdParser.BlockOfStatementsContext ctx) {
-        return produceBlockExpression(ctx);
+        Block block = new Block();
+        int numberOfStatements = ctx.statement().size();
+        for (int i = 0; i < numberOfStatements; i++) {
+            Expression statement = (Expression)visit(ctx.statement(i));
+            if (statement != null) { // can be blank statements
+                block.addStatement(statement);
+                checkForUnusedValue(statement, i < numberOfStatements - 1);
+            }
+        }
+        RemixdExceptionExpression exception = null;
+        if (ctx.exceptionHandler() != null) {
+            exception = (RemixdExceptionExpression) visit(ctx.exceptionHandler());
+        }
+        block.setException(exception);
+        return block;
     }
 
     /** IDENTIFIER COLON expression */
@@ -491,15 +531,16 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
     public AssignmentStatement visitSetVariable(RemixdParser.SetVariableContext ctx) {
         String varName = identifier(ctx.IDENTIFIER().getText());
         Expression expression = (Expression) visit(ctx.expression());
-        return new AssignmentStatement(varName, expression);
+        return new AssignmentStatement(varName, expression, 0);
     }
 
     /** CONSTANT COLON expression */
     @Override
     public ConstantAssignmentStatement visitSetConstant(RemixdParser.SetConstantContext ctx) {
         String constName = ctx.CONSTANT().getText();
+        int lineNumber = ctx.getStart().getLine() - 1;
         Expression expression = (Expression) visit(ctx.expression());
-        return new ConstantAssignmentStatement(constName, expression);
+        return new ConstantAssignmentStatement(constName, expression, lineNumber);
     }
 
     /** IDENTIFIER WORD+ COLON expression */
@@ -1003,6 +1044,12 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
 
     /* Helper methods */
 
+//    private ConstantValueExpression produceConstantExpression(RemixdParser.Con) {
+//        String constantName = ctx.CONSTANT().getText();
+//        int lineNumber = ctx.getStart().getLine() - 1;
+//        return new ConstantValueExpression(constantName, lineNumber);
+//    }
+
     private SimpleExpression<String> produceStringExpression(String string) {
         string = string.substring(1, string.length() - 1); // remove surrounding ""
         string = string.replace("\\\"", "\""); // deal with escape chars
@@ -1024,21 +1071,21 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
         return new SimpleExpression<>(Boolean.parseBoolean(boolString));
     }
 
-    private Block produceBlockExpression(ParseTree ctx) {
-        Block block = new Block();
-        int n = ctx.getChildCount();
-        for (int i = 0; i < n; i++) {
-            ParseTree node = ctx.getChild(i);
-            if (node instanceof RemixdParser.StatementContext) {
-                Expression statement = (Expression)visit(node);
-                if (statement != null) { // can be blank statements
-                    block.addStatement(statement);
-                    checkForUnusedValue(statement, i < n - 2);
-                }
-            }
-        }
-        return block;
-    }
+//    private Block produceBlockExpression(ParseTree ctx) {
+//        Block block = new Block();
+//        int n = ctx.getChildCount();
+//        for (int i = 0; i < n; i++) {
+//            ParseTree node = ctx.getChild(i);
+//            if (node instanceof RemixdParser.StatementContext) {
+//                Expression statement = (Expression)visit(node);
+//                if (statement != null) { // can be blank statements
+//                    block.addStatement(statement);
+//                    checkForUnusedValue(statement, i < n - 2);
+//                }
+//            }
+//        }
+//        return block;
+//    }
 
     // The last statement is not a problem.
     private void checkForUnusedValue(Expression statement, boolean notLast) {

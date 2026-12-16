@@ -27,7 +27,15 @@ public class Runtime {
             System.err.println("ReturnException caught in program.");
         } catch (InterruptedException exception) {
             System.err.println("Interrupted while running program.");
-        } catch (VarNotFoundException | FunctionNotFoundException | RuntimeException exception) {
+        } catch (RemixdException exception) {
+            System.err.printf("Error: %s%n", exception.getTypeOfException());
+            System.err.printf("'%s' in file: \"%s\" ",
+                              exception.getMessage(), exception.getFileName());
+            int lineNumber = exception.getLineNumber();
+            if (lineNumber > 0)
+                System.err.printf("line: %d", lineNumber);
+            System.err.println();
+        } catch (RuntimeException exception) {
             // RuntimeException is super of ClassCastException
             System.err.printf("%s in running program.%n", exception);
         }

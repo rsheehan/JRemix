@@ -23,7 +23,7 @@ public class FunctionInUsing extends RemixdFunction {
     // Unfortunately in order to maintain out of order execution of functions
     // we need to check if the expression has been turned into a library.
     // Now cached when evaluating UsingLibBlock, so don't add more than once.
-    public Object execute(Context context) throws ReturnException, InterruptedException, VarNotFoundException, FunctionNotFoundException {
+    public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
         for (Map.Entry<Expression, LibraryExpression> entry : librariesToUse.entrySet()) {
 
             // NEED TO CHECK IF THE LIBRARIES BEING PUSHED ARE ALREADY ON THE LIBSTACK.

@@ -1,5 +1,7 @@
 package edu.fizz.remixd.runtime;
 
+import static edu.fizz.remixd.runtime.RemixdExceptionHandler.variableNotFound;
+
 /** Gets the value of a variable from its name. */
 public class VarValueExpression implements Expression {
 
@@ -20,14 +22,12 @@ public class VarValueExpression implements Expression {
     }
 
     @Override
-    public Object evaluate(Context context) throws VarNotFoundException, FunctionNotFoundException {
+    public Object evaluate(Context context) throws RemixdException {
         Object value;
         try {
             value = context.retrieve(varName, false);
-        } catch (VarNotFoundException e) {
-            Runtime.showErrorPosition(fileName, lineNumber, -1);
-            Runtime.showErrorMessage("Error: Variable '" + varName + "' has no value");
-            throw e;
+        } catch (RemixdException _) {
+            throw new RemixdException(fileName, varName, lineNumber, variableNotFound);
         }
         if (value == null)
             value = RemixdNull.value();

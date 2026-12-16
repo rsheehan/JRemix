@@ -47,8 +47,14 @@ test {
 	"Mixed list map"
 		'Lm'{2}{"c"}
 	… expected 7
+	
+	"Assignment to non-existing keys"
+		'Lm'{2}{"d"} : { "1" : 11, "2" : 22}
+		'Lm'{2}{"d"}{"2"}
+	… expected 22
+	
+	"Assignment to non-existing nested keys"
+		'Lm'{2}{"d"}{"3"} : 33
+		'Lm'{2}{"d"}{"3"}
+	… expected 33
 }
-=
-Test a nested assignment to non-existing key when only the last index is not allocated.
-
-=}

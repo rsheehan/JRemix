@@ -43,8 +43,12 @@ test {
 	… expected 8
 	"Calling function in lib when not in lib"
 		a function ; doesn't work
-	… expected null
+	: FUNCTION-NOT-FOUND
+		1
+	… expected 1
 }
 
-a function ; doesn't work
-- Last error output line should be - "a function" does not exist.
+do
+	a function ; doesn't work
+: FUNCTION-NOT-FOUND
+	2 ; final result

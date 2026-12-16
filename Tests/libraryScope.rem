@@ -19,9 +19,11 @@ LIB : library
 			A-LIB-CONST
 		… expected 42
 		
--		"Call function in using block which calls lib function."
--			func one ; in the using block, can't find "a lib func" yet
--		…  expected "null"
+		"Call function in using block which calls lib function."
+			func one ; in the using block, but it uses this LIB which is incomplete
+		: VAR-NOT-FOUND
+			'file name'
+		…  expected "libraryScope.rem"
 	}
 ↲
 
