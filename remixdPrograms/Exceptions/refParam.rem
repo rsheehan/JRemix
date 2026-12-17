@@ -1,0 +1,24 @@
+simple #param :
+	#param : #param + 1
+
+'x' : 234
+simple 'x'
+'x' ↲
+
+do
+	simple 'y'
+: BINARY-EXPRESSION
+	"can't add 1 to null" ↲
+
+do
+	simple "abc"
+: REFERENCE-PARAM
+	"literals are not variables." ↲
+
+another simple 'ordinary' :
+	'ordinary' ↲
+
+'z' : { 8 }
+another simple ('z'{1})
+simple ('z'{1})
+'z' ↲

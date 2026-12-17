@@ -7,6 +7,7 @@ import java.util.ListIterator;
 import java.util.Stack;
 
 import static edu.fizz.remixd.runtime.RemixdExceptionHandler.functionNotFound;
+import static edu.fizz.remixd.runtime.RemixdExceptionHandler.referenceParameterExpression;
 
 /*
  * With multiple function names I should really change this as the function call only
@@ -110,7 +111,6 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
         if (function == null) {
             String readable = routineName;
             readable = readable.replace("⫾", "()");
-//            Runtime.showErrorPosition(fileName, lineNumber, lineOffset);
             String message = "'" + readable + "' does not exist or is a method with a null receiver";
             throw new RemixdException(fileName, message, lineNumber, functionNotFound);
         }
@@ -175,10 +175,7 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
                             }
                         }
                     } catch (ClassCastException ex) {
-                        Runtime.showErrorPosition(fileName, lineNumber, lineOffset);
-                        Runtime.showErrorMessage("Reference Parameter \"" + parameter +
-                                            "\" is not a variable in function call \"" + this + "\".");
-                        return null;
+                        throw new RemixdException(fileName, parameter.toString(), lineNumber, referenceParameterExpression);
                     }
                 }
             } else if (parameter instanceof SelfReference) { // passing a self reference of an object to a function
@@ -187,7 +184,8 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
                 value = parameter.evaluate(callingContext);
                 if (value == null) {
                     Runtime.showErrorPosition(fileName, lineNumber, lineOffset);
-                    Runtime.showErrorMessage("Error: Parameter \"" + parameter + "\" has no value in function call \"" +
+                    Runtime.showErrorMessage("Error: Parameter \"" + parameter + "\" has no value in function call\n" +
+                                                     "(see FunctionCallExpression when this occurs) \"" +
                             this + "\".");
                     return null;
                 }
@@ -199,6 +197,9 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
             functionContext.setFileWindowREPL(RemixdPrepareRun.INTERACTIVETEXT);
         }
         try {
+            // add the lineNumber via an illegal variable name
+            // variable names cannot include \t, \n or ↲
+            functionContext.variables.put(BuiltInFunctionsLibrary.line, lineNumber);
             result = routine.execute(functionContext);
         } catch (ClassCastException e) {
             throw new RemixdException(fileName, e.getMessage(), lineNumber, functionNotFound);

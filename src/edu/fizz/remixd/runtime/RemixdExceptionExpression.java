@@ -10,6 +10,12 @@ the exception was generated.
  */
 public class RemixdExceptionExpression implements Expression {
 
+    /*
+    Each Expression in the list is either a constant expression
+    or a string value expression - they represent the exceptions
+    this expression matches. They are turned into simple strings when
+    this handler is evaluated.
+     */
     private final List<Expression> exceptionTypes;
     private final Block exceptionBlock;
 
@@ -18,6 +24,10 @@ public class RemixdExceptionExpression implements Expression {
         this.exceptionBlock = exceptionBlock;
     }
 
+    /*
+    Returns an exception handler with a list of strings showing the
+    expression types it matches and the block to execute
+     */
     @Override
     public RemixdExceptionHandler evaluate(Context context) throws ReturnException, InterruptedException, RemixdException {
         // evaluate the expressions which give the string exception types

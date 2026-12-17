@@ -9,7 +9,9 @@ import java.util.*;
 
 import static edu.fizz.remixd.runtime.RemixdExceptionHandler.*;
 
+
 public class BuiltInFunctionsLibrary extends LibraryExpression {
+    public static String line = "\tlineNumber";
 
     public BuiltInFunctionsLibrary() {
         constantTable.put("EXCEPTION", exception);
@@ -17,6 +19,27 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         constantTable.put("VAR-NOT-FOUND", variableNotFound);
         constantTable.put("CONSTANT-REASSIGNMENT", constantReassignment);
         constantTable.put("BINARY-EXPRESSION", binaryExpression);
+        constantTable.put("REFERENCE-PARAM", referenceParameterExpression);
+    }
+
+    /** A function to throw an exception. */
+    public static final class ThrowFunction extends Function {
+        public ThrowFunction() {
+            super(
+                    List.of("throw ⫾"),
+                    List.of("exception"),
+                    List.of(false),
+                    false,
+                    "Throw an exception of type 'exception'."
+            );
+        }
+
+        @Override
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
+            String exceptionType = context.retrieve("exception", false).toString();
+            int lineNumber = (int) context.retrieve(line, false);
+            throw new RemixdException(RemixdPrepareRun.getFileName(), "User exception", lineNumber, exceptionType);
+        }
     }
 
     /** A terminating quit function. */

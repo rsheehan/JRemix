@@ -1,0 +1,41 @@
+an exception 'file name' 'message' 'line number' :
+	create 'file name', 'message', 'line number'
+		'type' : "Exception"
+		
+		getters
+			'file name', 'message', 'line number'
+
+a function not found exception 'file name' 'message' 'line number' :
+	extend an exception 'file name' 'message' 'line number'
+		'type' : "Function not found"
+
+a variable not found exception 'file name' 'message' 'line number' :
+	extend an exception 'file name' 'message' 'line number'
+		'type' : "Variable not found"
+
+a binary expression exception 'file name' 'message' 'line number' :
+	extend an exception 'file name' 'message' 'line number'
+		'type' : "Binary expression failed"
+
+'exc' : a function not found exception "this.rem" "not found" 9
+
+=
+Probably don't need this.
+Instead just a way to name and throw a RemixdException
+=
+
+NEW-ERROR-SORT : "New error-Exception"
+
+what am 'i' doing :
+	'x' : 'i'
+	if ('x' > 10)
+		throw NEW-ERROR-SORT
+	"continuing" ↲
+: NEW-ERROR-SORT
+	"'x' is too big with value ", 'x'  ↲
+: VAR-NOT-FOUND
+	"couldn't find value of 'x'." ↲
+
+what am 4 doing
+what am 12 doing
+what am 5 doing

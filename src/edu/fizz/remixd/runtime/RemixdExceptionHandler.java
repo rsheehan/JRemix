@@ -6,10 +6,13 @@ public class RemixdExceptionHandler implements Expression {
 
     // see BuiltInFunctionsLibrary.java
     public static String exception = "Exception";
-    public static String functionNotFound = "Function not found - Exception";
-    public static String variableNotFound = "Variable not found - Exception";
-    public static String constantReassignment = "Constant reassigned - Exception";
-    public static String binaryExpression = "Binary expression failed - Exception";
+    public static String functionNotFound = "Function not found-Exception";
+    public static String variableNotFound = "Variable not found-Exception";
+    public static String constantReassignment = "Constant reassigned-Exception";
+    public static String binaryExpression = "Binary expression failed-Exception";
+    public static String referenceParameterExpression = "Bad reference-Exception";
+	// new user defined exceptions can be thrown by the
+    // throw 'exception' function in BuiltInFunctionsLibrary.
 
     private final Block exceptionBlock;
     private final List<String> exceptionsHandled;

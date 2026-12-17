@@ -1,0 +1,19 @@
+func one :
+	bad func
+: FUNCTION-NOT-FOUND
+	"caught not found in func one" ↲
+	'file name' ↲
+	'message' ↲
+	'line number' ↲
+
+func two :
+	func one
+: FUNCTION-NOT-FOUND
+	"caught not found in func two" ↲
+	'file name' ↲
+	'message' ↲
+	'line number' ↲
+	
+-func one
+
+func two
