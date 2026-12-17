@@ -31,7 +31,7 @@ using graphics
 	=-
 	prepare #window :
 		#window : a graphics window
-		#window colour SKY-BLUE
+		#window colour : SKY-BLUE
 
 	place the sun in 'the layer' :
 		'sun' : a YELLOW circle of radius 40 at {800, 100}
@@ -74,7 +74,7 @@ using graphics
 			{ 'width' ÷ 2, 0 }
 			{ -'width' ÷ 2, 0 }
 		} scaled by 1 at { 'centre', 'level' }
-		'mountain' outline colour 'outline colour'
+		'mountain' outline colour : 'outline colour'
 		'mountain'
 	
 	'n' clouds : ; returns the list of clouds
@@ -114,9 +114,9 @@ using graphics
 		'y2' : 'base' - 'r2'
 
 		'circleA' : a WHITE circle of radius 'r1' at { 'x1', 'y1' }
-		'circleA' outline colour BLACK
+		'circleA' outline colour : BLACK
 		'circleB' : a WHITE circle of radius 'r2' at { 'x2', 'y2' }
-		'circleB' outline colour BLACK
+		'circleB' outline colour : BLACK
 
 		'width' : 'x2' - 'x1'
 		'height' : 'y1' - 'y2' + 'r1'
@@ -127,7 +127,7 @@ using graphics
 
 		'box' : a WHITE box of 'width' x 'height' at 'position'
 		'line' : a BLACK line from { 'x1', 'y1' + 'r1' } to { 'x2', 'y1' + 'r1' }
-		'line' width 2
+		'line' width : 2
 
 		- creating the object
 		
