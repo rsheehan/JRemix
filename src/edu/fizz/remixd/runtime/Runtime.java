@@ -14,7 +14,7 @@ public class Runtime {
     public static Object runProgram(LibraryExpression program, String windowFile) {
         program.setCallName(windowFile); // was "Program" TODO do I get rid of this?
         program.setTrueLibrary();
-        if (!windowFile.equals(RemixdPrepareRun.INTERACTIVETEXT))
+        if (windowFile != null && !windowFile.equals(RemixdPrepareRun.INTERACTIVETEXT))
             RemixdPrepareRun.REPLContext = new Context(LibrariesAndCompletions.getBaseLibrary(), windowFile);
         RemixdPrepareRun.REPLContext.addLibraryToStack(program);
         loadedLibraries = new HashMap();

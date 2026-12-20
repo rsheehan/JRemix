@@ -1,6 +1,5 @@
 package edu.fizz.remixd;
 
-import edu.fizz.remixd.editor.PreProcessREPL;
 import edu.fizz.remixd.parser.RemixdLexer;
 import edu.fizz.remixd.parser.RemixdParser;
 import edu.fizz.remixd.runtime.LibrariesAndCompletions;
@@ -20,7 +19,7 @@ public class Remixd {
     public static LibraryExpression loadPackage(String libName) throws Exception {
         String preRemFile;
         // Preprocess the .rem file
-        preRemFile = PreProcessREPL.processFile(libName);
+        preRemFile = PreProcess.processFile(libName);
         CharStream input = CharStreams.fromFileName(preRemFile);
         RemixdLexer lexer = new RemixdLexer(input);
         CommonTokenStream tokens = new CommonTokenStream(lexer);

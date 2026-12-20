@@ -2,6 +2,7 @@ package edu.fizz.remixd.editor;
 
 import edu.fizz.remixd.EvalVisitor;
 import edu.fizz.remixd.EvalVisitorForEditor;
+import edu.fizz.remixd.PreProcess;
 import edu.fizz.remixd.parser.RemixdErrorListener;
 import edu.fizz.remixd.parser.RemixdLexer;
 import edu.fizz.remixd.parser.RemixdParser;
@@ -43,7 +44,7 @@ public class RemixdPrepareRun {
         String preRemFile;
         // Preprocess the .rem file
         fileName = libName;
-        preRemFile = PreProcessREPL.processFile(fileName);
+        preRemFile = PreProcess.processFile(fileName);
         CharStream input = CharStreams.fromFileName(preRemFile);
         RemixdLexer lexer = new RemixdLexer(input);
         CommonTokenStream tokens = new CommonTokenStream(lexer);
@@ -99,7 +100,7 @@ public class RemixdPrepareRun {
         String processedText;
         programText = programText.replaceAll("\\r", "");
         try {
-            processedText = PreProcessREPL.processContents(programText);
+            processedText = PreProcess.processContents(programText);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
