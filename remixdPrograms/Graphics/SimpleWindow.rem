@@ -1,23 +1,29 @@
 using graphics
-	'the window' : a graphics window
-	'animation layer' : 'the window' next layer
+	'window' : a graphics window
+	'animation layer' : 'window' next layer
 
 	repeat
 		'shape' : a square
-		'shape' colour   (random colour)
-		'shape' position (random point)
-		'shape' size     (random from 10 to 100)
-		'shape' heading  (random from 1 to 90)
+		'shape' colour   : random colour
+		'shape' position : random point
+		'shape' size     : random from 10 to 100
+		'shape' heading  : random from 1 to 90
 		place 'shape' in 'animation layer'
 	… 100 times
 
 	'turn' : 2
-	'degree' : 0
-	animate at 60 ticks per second
+	'mouse click' : false
+	
+	animate at 60 ticks per second ; this sets up the animation
+		- this block is the animation
 		for each 'shape' in ('animation layer' shapes)
 			change 'shape' heading by 'turn' degrees
-		update 'the window'
-		'degree' : 'degree' + 'turn'
-	… until ['degree' ≥ 360]
+		update 'window'
+		- which keeps running … 
+	… until ['mouse click']
+	
 
-"Finished" ↲
+	when mouse pressed in 'window'
+		'mouse click' : true ; this is only done on the mouse pressed action
+	
+"Finished - note this appears immediately" ↲
