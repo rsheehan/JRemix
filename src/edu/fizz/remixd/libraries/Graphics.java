@@ -388,7 +388,7 @@ public class Graphics extends LibraryExpression {
 
         public AddActionFunction() {
             super(
-                    List.of("when ⫾ pressed in the ⫾ do ⫾"),
+                    List.of("when ⫾ pressed in ⫾ do ⫾"),
                     List.of("key", "panel", "action block"),
                     List.of(false, false, true),
                     false,
@@ -581,7 +581,6 @@ public class Graphics extends LibraryExpression {
                     return;
                 }
                 try {
-
                     if ((Boolean)condition.evaluate(null)) { // see above
                         stopAnimation();
                         if (following != null) {

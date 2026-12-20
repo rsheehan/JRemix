@@ -367,6 +367,13 @@ library "edu.fizz.remixd.libraries.Graphics"
 				#position : {}
 				when mouse button is pressed in the 'JGraphics panel' get #position
 					… do 'block' ; Java
+			
+			=-
+			Set up a mouse button pressed action.
+			Execute the ['block'] in the 'window' when the mouse button is pressed.
+			=-
+			when mouse pressed in ME ['block'] :
+				when mouse pressed in ME use 'pos' 'block'
 
 		clear 'panel'
 		'panel'
