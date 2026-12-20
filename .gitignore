@@ -2,5 +2,10 @@
 /out/
 
 *.prerem
-RemixLexer.tokens
-/TODO.txt
+TODO.txt
+Problems.txt
+remixdLibrariesRelease.zip
+remixdProgramsRelease.zip
+remixd.jar
+remixdPrograms/temp*.rem
+

@@ -1,9 +1,31 @@
 package edu.fizz.remixd.editor;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class PreProcessREPL {
 
+    // these deal with testing on a file
+    private static String preProcessName(String remixName) {
+        return remixName.replace(".rem", ".prerem");
+    }
+
+    public static String processFile(String fileName) throws IOException {
+        BufferedReader reader;
+        String preProcessFileName;
+
+        reader = Files.newBufferedReader(Path.of(fileName));
+
+        preProcessFileName = preProcessName(fileName);
+        FileWriter writer = new FileWriter(preProcessFileName);
+
+        while (dealWithLine(reader, writer)) ; // intentionally empty
+
+        reader.close();
+        writer.close();
+        return preProcessFileName;
+    }
 
     public static String processContents(String contents) throws IOException {
         BufferedReader reader = new BufferedReader(new StringReader(contents));
@@ -23,7 +45,7 @@ public class PreProcessREPL {
      * Takes comments and strings into account.
      * The end of line is appended to with brackets if required.
      */
-    private static boolean dealWithLine(BufferedReader reader, PrintWriter writer) throws IOException {
+    private static boolean dealWithLine(BufferedReader reader, Writer writer) throws IOException {
         int lineDepth = 0;
         int ch;
         StringBuilder restOfLine = new StringBuilder();
@@ -40,8 +62,8 @@ public class PreProcessREPL {
         }
         // then deal with comment lines or blocks
         // don't add block closures if inside comments
-        if (ch == '-') {
-            writer.write(ch);
+        if (ch == '-' || ch == ';') {
+            writer.write('-');
             gobbleToEndOfLine(reader, writer);
             return true; // back and on to next line
         } else if (ch == '=') {
@@ -107,7 +129,7 @@ public class PreProcessREPL {
         }
     }
 
-    private static boolean finishFile(int lineDepth, String restOfLine, PrintWriter writer) {
+    private static boolean finishFile(int lineDepth, String restOfLine, Writer writer) throws IOException {
         closeBlocks(0, lineDepth, writer);
         writer.write(restOfLine);
         return false;
@@ -158,7 +180,7 @@ public class PreProcessREPL {
                     System.out.println("No spaces allowed at the start of a line.");
                     return -1; // indicates error
                 }
-                case '-' -> {
+                case '-', ';' -> {
                     scanToEndOfLine(reader);
                     tabCount = 0;
                 }
@@ -185,7 +207,7 @@ public class PreProcessREPL {
      * including the starting and closing ".
      * Takes escaped quotes into account.
      */
-    static void gobbleString(BufferedReader reader, PrintWriter writer) throws IOException {
+    static void gobbleString(BufferedReader reader, Writer writer) throws IOException {
         int ch;
         do {
             ch = reader.read();
@@ -212,7 +234,7 @@ public class PreProcessREPL {
      * from this position. Doesn't add the '-' because
      * also called from gobbleToEndOfCommentBlock.
      */
-    static void gobbleToEndOfLine(BufferedReader reader, PrintWriter writer) throws IOException {
+    static void gobbleToEndOfLine(BufferedReader reader, Writer writer) throws IOException {
         // comes after a '-'
         int i;
         do {
@@ -223,7 +245,7 @@ public class PreProcessREPL {
         } while (i != '\n'); // stops after reading new line
     }
 
-    private static void gobbleToEndOfCommentBlock(BufferedReader reader, PrintWriter writer) throws IOException {
+    private static void gobbleToEndOfCommentBlock(BufferedReader reader, Writer writer) throws IOException {
         // comes after a '='
         int ch;
         gobbleToEndOfLine(reader, writer); // first line
@@ -269,10 +291,21 @@ public class PreProcessREPL {
         scanToEndOfLine(reader);
     }
 
-    static void closeBlocks(int tabCount, int depth, PrintWriter writer) {
+    static void closeBlocks(int tabCount, int depth, Writer writer) throws IOException {
         while (tabCount < depth) {
             writer.write(']');
             depth--;
+        }
+    }
+
+    static void main(String[] args) {
+        if (args.length == 1) {
+            System.out.println(args[0]);
+            try {
+                processFile(args[0]);
+            } catch (IOException e) {
+                System.out.println("Could not open file: " + args[0]);
+            }
         }
     }
 

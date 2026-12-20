@@ -20,9 +20,9 @@ PRINTLN				: ('\\n' | '↲') ;
 
 SPACE				: (' ' | '\t') -> channel(HIDDEN) ;
 CONT				: ( // also used to help deal with PreProcess output
-					('\n' '\t'*)+ ELLIPSIS
+					(EOL (COMMENT_LINE EOL)* '\t'*)* ELLIPSIS
 					|
-					ELLIPSIS
+					(REMAINING_COMMENT EOL)+ '\t'* ELLIPSIS
 					) -> channel(HIDDEN) ;
 
 fragment ELLIPSIS	: '...' | '…' ;
@@ -32,8 +32,7 @@ EOS					: '.' ;		// End Of Statement
 
 fragment DIGIT		: [0-9] ;
 
-DOC_COMMENT			: EOL '\t'* '=-' EOL .*? EOL '\t'* '=-' ;	// because multiline does not work
-																// syntax highlighting
+DOC_COMMENT			: EOL '\t'* '=-' EOL .*? EOL '\t'* '=-' ;
 
 COMMENT				: (
 					COMMENT_LINE // first visible character '-'
@@ -41,6 +40,8 @@ COMMENT				: (
 					REMAINING_COMMENT // everything on a line following ';'
 					) -> channel(HIDDEN) ;
 
+// have to check start of line without \n as otherwise this splits
+// the comment line over two lines and the syntax colouring doesn't work
 fragment COMMENT_LINE		: {getCharPositionInLine() == 0}? '\t'* '-' ~'\n'* ;
 fragment REMAINING_COMMENT	: ';' ~'\n'* ;
 COMMENT_SECTION	: {getCharPositionInLine() == 0}? '\t'* '=' ~'\n'* -> pushMode(IN_COMMENT), channel(HIDDEN) ;
