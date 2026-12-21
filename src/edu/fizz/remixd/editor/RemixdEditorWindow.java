@@ -500,8 +500,10 @@ public class RemixdEditorWindow extends RemixdBaseWindow {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            if (searchContext != null)
+            if (searchContext != null) {
+                searchContext.setSearchForward(true);
                 editorTextArea.searchForward(searchContext);
+            }
         }
     }
 
