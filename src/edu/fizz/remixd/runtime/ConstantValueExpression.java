@@ -4,7 +4,7 @@ package edu.fizz.remixd.runtime;
 
 import edu.fizz.remixd.editor.RemixdPrepareRun;
 
-import static edu.fizz.remixd.runtime.RemixdExceptionHandler.variableNotFound;
+import static edu.fizz.remixd.runtime.RemixdExceptionExpression.variableNotFound;
 
 public class ConstantValueExpression implements Expression, NamedExpression {
 

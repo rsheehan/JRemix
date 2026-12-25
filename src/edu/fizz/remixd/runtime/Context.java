@@ -7,7 +7,7 @@ import edu.fizz.remixd.editor.RemixdPrepareRun;
 import java.util.HashMap;
 import java.util.Stack;
 
-import static edu.fizz.remixd.runtime.RemixdExceptionHandler.variableNotFound;
+import static edu.fizz.remixd.runtime.RemixdExceptionExpression.variableNotFound;
 
 public class Context {
     /* A context may be linked back to the parent to go searching for reference variables. */

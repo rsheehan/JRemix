@@ -7,7 +7,7 @@ import edu.fizz.remixd.editor.RemixdPrepareRun;
 
 import java.util.*;
 
-import static edu.fizz.remixd.runtime.RemixdExceptionHandler.*;
+import static edu.fizz.remixd.runtime.RemixdExceptionExpression.*;
 
 
 public class BuiltInFunctionsLibrary extends LibraryExpression {

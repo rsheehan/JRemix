@@ -46,14 +46,14 @@ test {
 	
 	"Calling function in lib when not in lib"
 		a function ; doesn't work
-	: FUNCTION-NOT-FOUND
+	: FUNCTION-NOT-FOUND :
 		"Not found"
 	… expected "Not found"
 }
 ↲
 do
 	a function ; doesn't work
-: FUNCTION-NOT-FOUND
+: FUNCTION-NOT-FOUND :
 	"WOW, it works!" ↲
 	"file name: ", 'file name' ↲
 	"line number: ", 'line number' ↲

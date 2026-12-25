@@ -1,6 +1,6 @@
 package edu.fizz.remixd.runtime;
 
-import static edu.fizz.remixd.runtime.RemixdExceptionHandler.variableNotFound;
+import static edu.fizz.remixd.runtime.RemixdExceptionExpression.variableNotFound;
 
 /** Gets the value of a variable from its name. */
 public class VarValueExpression implements Expression {

@@ -98,11 +98,11 @@ public class Block implements Expression {
             }
         } catch (Exception exFromJava) {
             if (exception != null) {
-                RemixdExceptionHandler exceptionHandler = exception.evaluate(context);
-                if (exceptionHandler.isExceptionHandled(exFromJava)) {
+                exception.evaluate(context);
+                if (exception.isExceptionHandled(exFromJava)) {
                     // The exception handler has its own context with
                     // file name, message and line number
-                    return exceptionHandler.evaluate(new Context(context, false));
+                    return exception.execute();
                 }
             } // otherwise just throw from Java as usual
             throw exFromJava;

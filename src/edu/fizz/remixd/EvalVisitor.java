@@ -269,12 +269,25 @@ public class EvalVisitor extends RemixdParserBaseVisitor<Object> {
         return funcSig;
     }
 
-    /** COLON exceptions EOL? blockOfStatements */
+    /** COLON exceptions COLON (createParams) EOL? blockOfStatements */
     @Override
     public RemixdExceptionExpression visitExceptionHandler(RemixdParser.ExceptionHandlerContext ctx) {
         ArrayList<Expression> exceptions = (ArrayList<Expression>) visit(ctx.exceptions());
+        List<String> fieldsToCopy;
+        List<FieldAssignmentStatement> exceptionParameters = null;
+        if (ctx.createParams() != null) {
+            exceptionParameters = new ArrayList<>();
+            fieldsToCopy = (List<String>)visit(ctx.createParams());
+            int lineNumber = ctx.getStart().getLine() - 1;
+            int lineOffset = ctx.getStart().getCharPositionInLine();
+            for (String fieldName : fieldsToCopy) {
+                VarValueExpression expression = new VarValueExpression(fieldName, fileName, lineNumber, lineOffset);
+                FieldAssignmentStatement initStmnt = new FieldAssignmentStatement(fieldName, expression);
+                exceptionParameters.add(initStmnt);
+            }
+        }
         Block exceptionCode = (Block) visit(ctx.blockOfStatements());
-        return new RemixdExceptionExpression(exceptions, exceptionCode);
+        return new RemixdExceptionExpression(exceptions, exceptionParameters, exceptionCode);
     }
 
     /** stringConstant (COMMA stringConstant)* */

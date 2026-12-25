@@ -40,7 +40,7 @@ functionSignature	: sigPart sigPart+
 					| singleWord
 					;
 
-exceptionHandler	: COLON exceptions EOL? blockOfStatements ;
+exceptionHandler	: COLON exceptions COLON createParams? EOL? blockOfStatements ;
 
 exceptions			: stringConstant (COMMA stringConstant)* ; // e.g. VAR-NOT-FOUND, FUNCTION-NOT-FOUND
 

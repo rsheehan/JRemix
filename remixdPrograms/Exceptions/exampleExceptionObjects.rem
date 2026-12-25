@@ -31,9 +31,9 @@ what am 'i' doing :
 	if ('x' > 10)
 		throw NEW-ERROR-SORT
 	"continuing" ↲
-: NEW-ERROR-SORT
+: NEW-ERROR-SORT : 'x'
 	"'x' is too big with value ", 'x'  ↲
-: VAR-NOT-FOUND
+: VAR-NOT-FOUND :
 	"couldn't find value of 'x'." ↲
 
 what am 4 doing

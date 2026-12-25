@@ -12,7 +12,7 @@ dummy function 'param' :
 	"original line number: ", 'line number' ↲
 	↲
 	unknown function 'param'
-: FUNCTION-NOT-FOUND ; some way of indicating the type
+: FUNCTION-NOT-FOUND : ; some way of indicating the type
 	- the exception handler has its own context with variables
 	- 'file name', 'message', and 'line number'
 	"Function not found exception" ↲
@@ -26,7 +26,7 @@ dummy function 2
 ↲
 error in here :
 	1 + true
-: BINARY-EXPRESSION
+: BINARY-EXPRESSION :
 	"bad binary" ↲
 
 error in here

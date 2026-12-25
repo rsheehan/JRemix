@@ -2,7 +2,7 @@ package edu.fizz.remixd.runtime;
 
 import edu.fizz.remixd.editor.RemixdPrepareRun;
 
-import static edu.fizz.remixd.runtime.RemixdExceptionHandler.constantReassignment;
+import static edu.fizz.remixd.runtime.RemixdExceptionExpression.constantReassignment;
 
 public class ConstantAssignmentStatement extends AssignmentStatement {
 

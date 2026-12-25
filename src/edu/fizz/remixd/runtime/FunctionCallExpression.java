@@ -6,8 +6,8 @@ import java.util.Collections;
 import java.util.ListIterator;
 import java.util.Stack;
 
-import static edu.fizz.remixd.runtime.RemixdExceptionHandler.functionNotFound;
-import static edu.fizz.remixd.runtime.RemixdExceptionHandler.referenceParameterExpression;
+import static edu.fizz.remixd.runtime.RemixdExceptionExpression.functionNotFound;
+import static edu.fizz.remixd.runtime.RemixdExceptionExpression.referenceParameterExpression;
 
 /*
  * With multiple function names I should really change this as the function call only

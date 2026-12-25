@@ -7,12 +7,12 @@ simple 'x'
 
 do
 	simple 'y'
-: BINARY-EXPRESSION
+: BINARY-EXPRESSION :
 	"can't add 1 to null" ↲
 
 do
 	simple "abc"
-: REFERENCE-PARAM
+: REFERENCE-PARAM :
 	"literals are not variables." ↲
 
 another simple 'ordinary' :

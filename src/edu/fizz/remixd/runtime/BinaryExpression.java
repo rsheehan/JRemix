@@ -3,7 +3,7 @@ package edu.fizz.remixd.runtime;
 import java.util.ArrayList;
 import java.util.Map;
 
-import static edu.fizz.remixd.runtime.RemixdExceptionHandler.binaryExpression;
+import static edu.fizz.remixd.runtime.RemixdExceptionExpression.binaryExpression;
 
 public class BinaryExpression implements Expression {
 
