@@ -37,7 +37,7 @@ using files
 using graphics
 	
 	set up #window :
-		#window : a graphics window
+		#window : the drawing window
 
 	display 'character' at 'across' 'down' in 'window' :
 		'character', " across: ", 'across', " down: ", 'down' ↲

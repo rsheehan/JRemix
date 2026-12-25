@@ -33,7 +33,7 @@ using graphics
 	Sets up and fills in the graphics 'window'.
 	=-
 	prepare #window :
-		#window : a graphics window
+		#window : the drawing window
 		#window colour SKY-BLUE
 
 	add the sun on 'the layer' :

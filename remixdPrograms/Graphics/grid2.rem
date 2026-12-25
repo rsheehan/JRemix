@@ -1,5 +1,5 @@
 using graphics
-	'panel': a graphics window
+	'panel': the drawing window
 	'panel' colour : YELLOW
 	across lines in 'panel'
 	down lines in 'panel'

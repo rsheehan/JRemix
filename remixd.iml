@@ -7,8 +7,8 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
-    <orderEntry type="library" name="antlr-4.13.2-complete1" level="project" />
     <orderEntry type="library" name="flatlaf-3.8" level="project" />
     <orderEntry type="library" name="RSyntaxTextArea4.1" level="project" />
+    <orderEntry type="library" name="antlr-4.13.2-complete" level="project" />
   </component>
 </module>

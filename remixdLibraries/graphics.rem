@@ -236,7 +236,7 @@ library "edu.fizz.remixd.libraries.Graphics"
 	It has a base layer which is an image for permanent shapes,
 	and multiple layers for animation on top of that.
 
-	It is a panel in a graphics window.
+	It is a panel in the drawing window.
 	Action events are associated with the panel.
 	===========================================================
 	=-
@@ -382,10 +382,10 @@ library "edu.fizz.remixd.libraries.Graphics"
 	Graphics Windows
 	================
 	=-
-	Open a graphics window with multiple layers.
+	Open the drawing window with multiple layers.
 	Return the graphics panel.
 	=-
-	a graphics window :
+	the drawing window :
 		'JWindow' : a "Drawing" window of STD-WIDTH by STD-HEIGHT ; Java
 		show 'JWindow' ; Java
 		'jgraphics panel' : the 'JWindow' graphics panel ; Java

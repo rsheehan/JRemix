@@ -1,5 +1,6 @@
 package edu.fizz.remixd.libraries;
 
+import edu.fizz.remixd.editor.RemixdApp;
 import edu.fizz.remixd.editor.RemixdEditorWindow;
 import edu.fizz.remixd.runtime.*;
 
@@ -90,6 +91,15 @@ public class Graphics extends LibraryExpression {
             String title = (String)context.retrieve("title", false);
             int width = ((Long)context.retrieve("width", false)).intValue();
             int height = ((Long)context.retrieve("height", false)).intValue();
+            if (title.equals("Drawing")) {
+                // check to see if such a window already exists
+                GraphicsWindow graphicsWindow = (GraphicsWindow) RemixdApp.drawingWindow();
+                if (graphicsWindow != null) {
+                    graphicsWindow.resetWindow(width, height);
+                    graphicsWindow.toFront();
+                    return graphicsWindow;
+                }
+            }
             return new GraphicsWindow(title, width, height);
         }
     }
@@ -186,7 +196,9 @@ public class Graphics extends LibraryExpression {
 
         @Override
         public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
-            GraphicsWindow window = (GraphicsWindow) context.retrieve("window", false);
+            GraphicsWindow window = (GraphicsWindow) RemixdApp.drawingWindow();
+            if (window == null)
+                window = (GraphicsWindow) context.retrieve("window", false);
             window.setVisible(true);
             return null;
         }

@@ -1,5 +1,5 @@
 using graphics
-	'window' : a graphics window
+	'window' : the drawing window
 	'window' ↲↲
 	
 	'line' : a RED line from {0, 0} to {100, 200}

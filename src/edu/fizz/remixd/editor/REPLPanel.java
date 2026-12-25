@@ -158,7 +158,7 @@ public class REPLPanel extends JPanel {
         repaint();
 
         JFrame frame = (JFrame)SwingUtilities.getWindowAncestor(this);
-        if (frame != null && RemixdApp.noDrawingWindow()) {
+        if (frame != null && RemixdApp.drawingWindow() == null) {
             frame.toFront();
             frame.requestFocus();
         }

@@ -1,5 +1,5 @@
 using graphics
-	'window' : a graphics window
+	'window' : the drawing window
 	'square' : a square
 	'square' size : 40
 	

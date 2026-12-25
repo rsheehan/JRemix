@@ -12,7 +12,7 @@ using graphics
 			'line' width : 1
 			place 'line' in 'panel'
 
-	'panel': a graphics window
+	'panel': the drawing window
 	
 	'panel' colour : WHITE
 	across lines in 'panel'

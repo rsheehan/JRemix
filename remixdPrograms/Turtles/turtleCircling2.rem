@@ -3,7 +3,7 @@
 =================
 using graphics, turtle
 
-	TSPACE : a turtle space in (a graphics window)
+	TSPACE : a turtle space in (the drawing window)
 
 	prepare #arrows :
 		#arrows : a group of 36 turtles in TSPACE

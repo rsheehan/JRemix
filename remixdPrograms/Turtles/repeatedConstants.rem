@@ -1,6 +1,6 @@
 using graphics, turtle
 
-	'the window' : a graphics window
+	'the window' : the drawing window
 
 	'turtle' : a turtle in (a turtle space in 'the window')
 	- used to cause RED and STD-WIDTH to be reported as multiple library constants

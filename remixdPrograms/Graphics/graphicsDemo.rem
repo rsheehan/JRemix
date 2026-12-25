@@ -1,6 +1,6 @@
 using graphics
 
-	'the window' : a graphics window
+	'the window' : the drawing window
 
 	'current' : random point
 	repeat

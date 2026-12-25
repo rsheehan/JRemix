@@ -16,4 +16,11 @@ public class GraphicsWindow extends JFrame {
         pack();
     }
 
+    public void resetWindow(int width, int height) {
+        remove(drawPanel);
+        drawPanel = new GraphicsPanel(new Dimension(width, height));
+        add(drawPanel);
+        pack();
+    }
+
 }

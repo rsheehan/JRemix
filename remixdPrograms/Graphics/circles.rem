@@ -1,6 +1,6 @@
 using graphics
 
-	'window' : a graphics window
+	'window' : the drawing window
 
 	'x' : 50
 	'y' : 50

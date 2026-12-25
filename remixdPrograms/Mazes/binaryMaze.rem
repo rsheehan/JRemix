@@ -13,7 +13,7 @@ using graphics
 			'outline colour' : WHITE
 			
 
-	'panel' : a graphics window
+	'panel' : the drawing window
 	
 	for each 'row' from 0 to (DOWN - 1)
 	

@@ -1,6 +1,6 @@
 using graphics, turtle
 	
-	'window' : a graphics window
+	'window' : the drawing window
 	TURTLE : a turtle in (a turtle space in 'window')
 
 - need to keep access to library constants only in the library using block

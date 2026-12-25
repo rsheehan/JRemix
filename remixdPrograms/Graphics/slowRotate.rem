@@ -1,5 +1,5 @@
 using graphics
-	'window' : a graphics window
+	'window' : the drawing window
 	'shape' : a square
 	'shape' size 100
 	place 'shape' in ('window' next layer)

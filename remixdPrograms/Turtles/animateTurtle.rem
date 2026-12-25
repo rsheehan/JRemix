@@ -6,7 +6,7 @@ repeat 4 times …
 using graphics, turtle
 	
 	setup #turtle :
-		'window' : a graphics window
+		'window' : the drawing window
 		'space' : a turtle space in 'window'
 		#turtle : a turtle in 'space'
 		#turtle speed 10

@@ -1,7 +1,7 @@
 - Lots of filled squares -
 
 using graphics
-	'the window' : a graphics window
+	'the window' : the drawing window
 	repeat
 		place (random square) in 'the window'
 	… 100 times

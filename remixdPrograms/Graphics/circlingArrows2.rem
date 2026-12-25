@@ -9,7 +9,7 @@ animate 'the arrows' in 'the window'
 using graphics
 	
 	setup #window and #animation-layer :
-		#window : a graphics window
+		#window : the drawing window
 		#animation-layer : #window next layer
 
 	'n' arrows in 'animation layer' :

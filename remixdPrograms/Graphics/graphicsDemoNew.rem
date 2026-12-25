@@ -1,7 +1,7 @@
 
 using graphics
 	
-	'window' : a graphics window
+	'window' : the drawing window
 
 	'arrow layer' : 'window' next layer
 	'square layer' : 'window' next layer

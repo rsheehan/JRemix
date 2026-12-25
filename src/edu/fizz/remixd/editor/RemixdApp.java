@@ -235,15 +235,16 @@ public class RemixdApp extends RemixdBaseWindow {
     }
 
     /**
-     * Returns true if one of the windows is called "Drawing".
+     * Returns drawing frame if one of the windows is called "Drawing".
+     * Otherwise returns null.
      */
-    public static boolean noDrawingWindow() {
+    public static Frame drawingWindow() {
         Frame[] frames = Frame.getFrames();
         for (Frame frame : frames) {
             if (frame.getTitle().equals("Drawing"))
-                return false;
+                return frame;
         }
-        return true;
+        return null;
     }
 
     /**

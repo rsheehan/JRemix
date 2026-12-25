@@ -1,5 +1,5 @@
 using graphics
-	'panel' : a graphics window
+	'panel' : the drawing window
 	
 	'triangle' : a triangle
 	'triangle' colour null

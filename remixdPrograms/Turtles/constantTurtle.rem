@@ -1,6 +1,6 @@
 using graphics, turtle
 	
-	'window' : a graphics window
+	'window' : the drawing window
 	TURTLE : a turtle in (a turtle space in 'window')
 	TURTLE speed 2
 	

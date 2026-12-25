@@ -3,7 +3,7 @@ Rotating arrows
 ===============
 
 using graphics
-	'the window' : a graphics window
+	'the window' : the drawing window
 	'the animation layer' : 'the window' next layer
 	'the arrows' : 36 arrows
 	place 'the arrows' in 'the animation layer'

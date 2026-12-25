@@ -1,7 +1,7 @@
 
 using graphics
 
-	'the window' : a graphics window
+	'the window' : the drawing window
 
 	'x' : 50
 	for each 'n' from 3 to 12

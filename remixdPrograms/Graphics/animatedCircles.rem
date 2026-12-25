@@ -6,7 +6,7 @@ animate 'window'
 using graphics
 	
 	make the #window :
-		#window : a graphics window
+		#window : the drawing window
 
 	animate 'window' :
 		'x' : 50

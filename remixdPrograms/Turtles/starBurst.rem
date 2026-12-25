@@ -2,7 +2,7 @@ using graphics, turtle
 	
 	MAXRAY : 200
 	
-	'turtle space' : a turtle space in (a graphics window)
+	'turtle space' : a turtle space in (the drawing window)
 	
 	repeat 20 times
 		star explosion in 'turtle space'

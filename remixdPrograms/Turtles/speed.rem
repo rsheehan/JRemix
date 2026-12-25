@@ -18,6 +18,6 @@ repeat
 using graphics, turtle
 	
 	setup #turtle and #window :
-		#window : a graphics window
+		#window : the drawing window
 		#turtle : a turtle in (a turtle space in #window)
 		show #turtle
