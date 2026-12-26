@@ -86,7 +86,7 @@ using LIB3
 test {
 	"Calling function out of scope."
 		3 plus 8
-	: FUNCTION-NOT-FOUND
+	: FUNCTION-NOT-FOUND :
 		"no plus"
 	… expected "no plus"
 }

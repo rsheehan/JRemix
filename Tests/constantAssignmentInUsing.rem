@@ -4,7 +4,7 @@ LIB : library
 test {
 	"Calling main program constant before initialised."
 		LIB-CONST
-	: VAR-NOT-FOUND
+	: VAR-NOT-FOUND :
 		null
 	… expected null
 }

@@ -21,7 +21,7 @@ LIB : library
 		
 		"Call function in using block which calls lib function."
 			func one ; in the using block, but it uses this LIB which is incomplete
-		: VAR-NOT-FOUND
+		: VAR-NOT-FOUND :
 			'file name'
 		…  expected "libraryScope.rem"
 	}
