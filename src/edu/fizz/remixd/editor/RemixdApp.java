@@ -28,7 +28,7 @@ public class RemixdApp extends RemixdBaseWindow {
     private static final int WIDTH = 800;
 
     public RemixdApp() {
-        super(REMIX);
+        super(REMIX, LightDarkThemeAction.dark);
 
         JMenuBar menuBar = new JMenuBar();
         JMenu fileMenu = createFileMenu();
@@ -43,7 +43,7 @@ public class RemixdApp extends RemixdBaseWindow {
         JMenu windowMenu = createWindowMenu();
         menuBar.add(windowMenu);
 
-        replPanel = new REPLPanel(lightDarkThemeAction.dark, this);
+        replPanel = new REPLPanel(LightDarkThemeAction.dark, this);
         JScrollPane scrollPane = replPanel.getScrollPane();
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         add(scrollPane, BorderLayout.CENTER);
@@ -97,7 +97,7 @@ public class RemixdApp extends RemixdBaseWindow {
         }
 
         public void actionPerformed(ActionEvent event) {
-            RemixdEditorWindow editorWindow = new RemixdEditorWindow(RemixdApp.this, lightDarkThemeAction.dark);
+            RemixdEditorWindow editorWindow = new RemixdEditorWindow(RemixdApp.this, LightDarkThemeAction.dark);
             listOfWindows.add(editorWindow);
             editorWindow.newFileInWindow();
             Rectangle bounds = RemixdApp.this.getBounds();
@@ -129,7 +129,7 @@ public class RemixdApp extends RemixdBaseWindow {
                 }
                 // create new RemixdEditorWindow
                 // and read in file
-                RemixdEditorWindow editorWindow = new RemixdEditorWindow(RemixdApp.this, lightDarkThemeAction.dark);
+                RemixdEditorWindow editorWindow = new RemixdEditorWindow(RemixdApp.this, LightDarkThemeAction.dark);
                 Rectangle bounds = RemixdApp.this.getBounds();
                 boolean successful = editorWindow.openFileInWindow(remFile);
                 if (successful) {
@@ -210,6 +210,7 @@ public class RemixdApp extends RemixdBaseWindow {
                 window.setDark(dark);
             }
             replPanel.setDark(dark);
+            setDocAreaDark(dark);
         }
     }
 
@@ -408,7 +409,6 @@ public class RemixdApp extends RemixdBaseWindow {
         // need this to turn the frame dark
         System.setProperty("apple.awt.application.appearance", "NSAppearanceNameDarkAqua");
         System.setProperty("flatlaf.useNativeLibrary", "false");
-        System.setProperty("flatlaf.FlatDarkulaLaf", "false"); // FlatDarkulaLaf, FlatDarkLaf, FlatMacDarkLaf
         FlatDarculaLaf.setup();
         UIManager.put("ScrollBar.width", 16);
 

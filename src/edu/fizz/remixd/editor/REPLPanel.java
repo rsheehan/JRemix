@@ -1,5 +1,8 @@
 package edu.fizz.remixd.editor;
 
+import com.formdev.flatlaf.FlatDarculaLaf;
+import com.formdev.flatlaf.FlatLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 import org.fife.ui.rtextarea.Gutter;
 import org.fife.ui.rtextarea.RTextScrollPane;
 
@@ -205,9 +208,13 @@ public class REPLPanel extends JPanel {
                 remixdTextArea.modifyScheme(dark);
                 Gutter gutter = textScrollPane.getGutter();
                 if (dark) {
+                    FlatDarculaLaf.setup();
+                    FlatLaf.updateUI();
                     gutter.setBackground(Color.black);
                     gutter.setLineNumberColor(Color.yellow);
                 } else {
+                    FlatLightLaf.setup();
+                    FlatLaf.updateUI();
                     gutter.setBackground(Color.white);
                     gutter.setLineNumberColor(Color.blue);
                 }

@@ -1,5 +1,8 @@
 package edu.fizz.remixd.editor;
 
+import com.formdev.flatlaf.FlatDarculaLaf;
+import com.formdev.flatlaf.FlatLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 import edu.fizz.remixd.runtime.LibrariesAndCompletions;
 import org.fife.ui.rsyntaxtextarea.HtmlUtil;
 import org.fife.ui.rsyntaxtextarea.RSyntaxTextAreaEditorKit;
@@ -32,7 +35,7 @@ public class RemixdEditorWindow extends RemixdBaseWindow {
     private String currentAbsoluteFileName = null;
 
     public RemixdEditorWindow(RemixdApp remixdApp, boolean darkTheme) {
-        super("untitled");
+        super("untitled", darkTheme);
         editorTextArea = new RemixdTextArea(false, darkTheme);
         lineNumberPane = new RTextScrollPane(editorTextArea);
 
@@ -91,12 +94,17 @@ public class RemixdEditorWindow extends RemixdBaseWindow {
         editorTextArea.modifyScheme(dark);
         Gutter gutter = lineNumberPane.getGutter();
         if (dark) {
+            FlatDarculaLaf.setup();
+            FlatLaf.updateUI();
             gutter.setBackground(Color.black);
             gutter.setLineNumberColor(Color.yellow);
         } else {
+            FlatLightLaf.setup();
+            FlatLaf.updateUI();
             gutter.setBackground(Color.white);
             gutter.setLineNumberColor(Color.blue);
         }
+        setDocAreaDark(dark);
     }
 
     public boolean highlightSearch(SearchContext searchContext) {

@@ -17,7 +17,6 @@ Both the RemixdApp and RemixEditorWindows are based on this.
  */
 public abstract class RemixdBaseWindow extends JFrame {
 
-    final PopupFactory popupFactory = new PopupFactory();
     Popup docPopup;
     final JPanel docPanel = new JPanel();
     JTextArea docArea;
@@ -33,11 +32,25 @@ public abstract class RemixdBaseWindow extends JFrame {
         animations.add(animation);
     }
 
-    public RemixdBaseWindow(String title) {
+    public RemixdBaseWindow(String title, boolean darkTheme) {
         super(title);
         docArea = new JTextArea("Document goes here.");
-        docArea.setForeground(Color.yellow);
+        if (darkTheme)
+            docArea.setForeground(Color.yellow);
+        else
+            docArea.setForeground(Color.blue);
         docPanel.add(docArea);
+    }
+
+    public void setDocAreaDark(boolean dark) {
+        if (dark) {
+            docArea.setBackground(Color.black);
+            docArea.setForeground(Color.yellow);
+        } else {
+            docArea.setBackground(Color.white);
+            docArea.setForeground(Color.blue);
+        }
+        SwingUtilities.updateComponentTreeUI(docPanel);
     }
 
     public abstract RemixdTextArea getTextArea();
@@ -57,7 +70,7 @@ public abstract class RemixdBaseWindow extends JFrame {
             // y is below the text
             y = windowBottom - size.height - 30;
         }
-        return popupFactory.getPopup(owner, contents, x, y);
+        return PopupFactory.getSharedInstance().getPopup(owner, contents, x, y);
     }
 
     public void showDocText() {
