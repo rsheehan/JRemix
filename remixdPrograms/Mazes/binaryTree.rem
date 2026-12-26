@@ -23,8 +23,8 @@ using GRID-LIB
 	=-
 	from 'cell' in 'grid' if 'direction' add to 'neighbours' :
 		'connected cell' : 'direction' of 'cell' in 'grid'
-		if ('connected cell' ≠ null)
-			append 'connected cell' to 'neighbours'
+		if 'connected cell' not empty append to 'neighbours'
+
 
 'cell' : 'grid' cell at { 2, 3 }
 'cell' links

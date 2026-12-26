@@ -586,43 +586,53 @@ The 'list' as a string.
 ==============================
 
 =-
-Append 'value' to the end of 'sequence'.
-A sequence is a list or block.
+If 'value' is not null append it to the 'list'.
+'list' is a list or block.
+If a block then 'value' must be a statement or block.
 =-
-to 'sequence' append 'value' :
-	append 'value' to 'sequence'
+if 'value' not empty append to 'list' :
+	if ('value' ≠ null)
+		append 'value' to 'list'
+
+=-
+Append 'value' to the end of 'list'.
+'list' is a list or block.
+If a block then 'value' must be a statement or block.
+=-
+to 'list' append 'value' :
+	append 'value' to 'list'
 
 =-
 The first value in the 'sequence'.
-A sequence is a list, range, string or block.
+'sequence' is a list, range, string or block.
 =-
 first in 'sequence' :
 	FIRST in 'sequence'
 
 =-
-The last value in the 'list'.
-A sequence is a list, range, string or block.
+The last value in the 'sequence'.
+'sequence' is a list, range, string or block.
 =-
 last in 'sequence' :
 	('sequence' length) in 'sequence'
 
 =-
 Is the 'sequence' empty?
-A sequence here is a list, range, map, string or sequence object.
+'sequence' is a list, range, map, string or sequence object.
 =-
 no/empty 'sequence' :
 	'sequence' length = 0
 
 =-
 Choose a random item from the 'sequence'.
-A sequence is a list, range, string or block.
+'sequence' is a list, range, string or block.
 =-
 choose from 'sequence' :
 	(random ('sequence' length)) in 'sequence'
 
 =-
 Is the 'element' in the 'sequence'?
-A sequence is a list, range, map or string.
+'sequence' is a list, range, map or string.
 =-
 'element' is in 'sequence' :
 	for each 'item' in 'sequence'
@@ -632,7 +642,7 @@ A sequence is a list, range, map or string.
 
 =-
 The 'sequence' does not contain the 'element'.
-A sequence is a list, range, map or string.
+'sequence' is a list, range, map or string.
 =-
 'element' is not in 'sequence' :
 	not ('element' is in 'sequence')
