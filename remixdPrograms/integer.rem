@@ -1,0 +1,11 @@
+- integer.rem -
+
+'x' : 12.445556
+'x' ↲
+for each 'n' from 0 to 6 
+	round 'x' at 'n' decimal places ↲
+	
+'x' : -12.445556
+'x' ↲
+for each 'n' from 0 to 6 
+	round 'x' at 'n' decimal places ↲

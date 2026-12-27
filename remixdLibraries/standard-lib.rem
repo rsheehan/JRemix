@@ -833,18 +833,42 @@ Is 'number' divisible by 'div'?
 	return 'number' % 'div' = 0
 
 =-
-A random integer from 'start' to 'finish' inclusive.
+The 'n'th power of 'base'.
+'n' should be a positive integer.
 =-
-random from 'start' to 'finish' :
-	if ('start' < 'finish')
-		return random ('finish' - 'start' + 1) + 'start' - 1
-	random ('start' - 'finish' + 1) + 'finish' - 1
+'n'th/st/nd/rd power of 'base' :
+	'result' : 1
+	repeat 'n' times 
+		multiply 'result' by 'base'
+	'result'
+
+=-
+Round 'value' at 'n' decimal places.
+'n' must be an integer from 0.
+Uses "half away from zero" rule.
+=-
+round 'value' at 'n' decimal place/places :
+	'negative' : 'value' < 0
+	'power of 10' : 'n'th power of 10.0
+	'value' : |'value'| × 'power of 10' + 0.5
+	'value' : (truncated integer 'value') ÷ 'power of 10'
+	if 'negative'
+		return -1 × 'value'
+	'value'
 
 =-
 The square of 'number'.
 =-
 'number' squared/sqrd/² :
 	'number' × 'number'
+
+=-
+A random integer from 'start' to 'finish' inclusive.
+=-
+random from 'start' to 'finish' :
+	if ('start' < 'finish')
+		return random ('finish' - 'start' + 1) + 'start' - 1
+	random ('start' - 'finish' + 1) + 'finish' - 1
 
 =-
 Return true 50% of the time.

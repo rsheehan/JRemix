@@ -877,7 +877,25 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
                 p = ((Long)power).doubleValue();
             return Math.pow(d, p);
         }
+    }
 
+    public static final class IntegerFunction extends Function {
+        public IntegerFunction() {
+            super(
+                    List.of("truncated integer ⫾"),
+                    List.of("number"),
+                    List.of(false),
+                    false,
+                    "The truncated integer component of 'number'."
+            );
+        }
+
+        @Override
+        public Long execute(Context context) throws RemixdException {
+            int d = 0;
+            Object value = context.retrieve("number", false);
+            return ((Number)value).longValue();
+        }
     }
 
     public static final class SineFunction extends Function {
