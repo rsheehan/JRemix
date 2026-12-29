@@ -30,7 +30,7 @@ public class Runtime {
         } catch (RemixdException exception) {
             System.err.printf("Error: %s%n", exception.getTypeOfException());
             System.err.printf("'%s' in file: \"%s\" ",
-                              exception.getMessage(), exception.getFileName());
+                              exception.getExceptionInfo(), exception.getFileName());
             int lineNumber = exception.getLineNumber();
             if (lineNumber > 0)
                 System.err.printf("line: %d", lineNumber);

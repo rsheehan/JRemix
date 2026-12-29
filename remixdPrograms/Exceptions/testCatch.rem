@@ -55,6 +55,6 @@ do
 	a function ; doesn't work
 : FUNCTION-NOT-FOUND :
 	"WOW, it works!" ↲
-	"file name: ", 'file name' ↲
-	"line number: ", 'line number' ↲
-	"message: ", 'message' ↲
+	"file name: ", 'exception file' ↲
+	"line number: ", 'exception line' ↲
+	"data: ", 'exception data' ↲

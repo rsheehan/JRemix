@@ -1,18 +1,19 @@
 func one :
 	bad func
--: FUNCTION-NOT-FOUND :
--	"caught not found in func one" ↲
--	'file name' ↲
--	'message' ↲
--	'line number' ↲
+: FUNCTION-NOT-FOUND :
+	"caught not found in func one" ↲
+	'exception file' ↲
+	'exception data' ↲
+	'exception line' ↲
 
 func two :
 	func one
+	"successfully came back" ↲
 : FUNCTION-NOT-FOUND :
 	"caught not found in func two" ↲
-	'file name' ↲
-	'message' ↲
-	'line number' ↲
+	'exception file' ↲
+	'exception data' ↲
+	'exception line' ↲
 	
 -func one
 

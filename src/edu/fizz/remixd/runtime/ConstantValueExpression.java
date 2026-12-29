@@ -56,7 +56,7 @@ public class ConstantValueExpression implements Expression, NamedExpression {
             }
         }
         if (result == null) {
-            throw new RemixdException(context.getFileWindowREPL(), constantName, lineNumber, variableNotFound); // sort of
+            throw new RemixdException(context.getFileWindowREPL(), lineNumber, variableNotFound, constantName); // sort of
         }
         return result;
     }

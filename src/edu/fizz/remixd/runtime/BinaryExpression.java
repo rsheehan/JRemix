@@ -150,7 +150,7 @@ public class BinaryExpression implements Expression {
             } else throw new RuntimeException();
         } catch (RuntimeException e) {
             String message = val1.toString() + " " + operator + " " + val2.toString();
-            throw new RemixdException(fileName, message, lineNumber, binaryExpression);
+            throw new RemixdException(fileName, lineNumber, binaryExpression, message);
 //            Runtime.showErrorPosition(fileName, lineNumber, -1);
 //            System.err.printf("Error in binary expression: %s : %s %s %s.%n", this, val1, operator, val2);
 //            return false;

@@ -55,7 +55,7 @@ public class ConstantAssignmentStatement extends AssignmentStatement {
             // or if the same value we store it over the top - does nothing
             libraryStoredIn.getConstantTable().put(variableName, value);
         else if (libraryStoredIn.getConstantTable().get(variableName) != null) { // already exists in this library
-            throw new RemixdException(context.getFileWindowREPL(), variableName, lineNumber, constantReassignment);
+            throw new RemixdException(context.getFileWindowREPL(), lineNumber, constantReassignment, variableName);
         } else {
             libraryStoredIn.getConstantTable().put(variableName, value);
             System.err.println("Warning: New library constant with same name");

@@ -7,6 +7,7 @@ import edu.fizz.remixd.editor.RemixdPrepareRun;
 import java.util.HashMap;
 import java.util.Stack;
 
+import static edu.fizz.remixd.runtime.RemixdExceptionExpression.referenceParameterExpression;
 import static edu.fizz.remixd.runtime.RemixdExceptionExpression.variableNotFound;
 
 public class Context {
@@ -133,14 +134,14 @@ public class Context {
                 try {
                     result = refValue.getRefValue();
                 } catch (Exception e) {
-                    System.err.printf("Reference variable %s has no associated variable.%n", varName);
-                    throw new RuntimeException(e);
+//                    String exeptionData = String.format("Reference variable %s has no associated variable.%n", varName);
+                    throw new RemixdException(getFileWindowREPL(), 0, referenceParameterExpression, varName);
                 }
             }
         } else {
             result = variables.get(varName);
             if (result == null && !formalReference) {
-                throw new RemixdException(getFileWindowREPL(), varName, 0, variableNotFound);
+                throw new RemixdException(getFileWindowREPL(), 0, variableNotFound, varName);
             }
         }
         return result;

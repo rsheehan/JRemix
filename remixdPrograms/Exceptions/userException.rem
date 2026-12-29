@@ -1,0 +1,39 @@
+MY-ERROR : "my error"
+	
+function oneA :
+	throw MY-ERROR
+
+function twoA :
+	function oneA
+: MY-ERROR :
+	"I caught my error." ↲
+	"File name: ", 'exception file' ↲
+	"Line number: ", 'exception line' ↲
+	"Exception data: ", 'exception data' ↲
+: VAR-NOT-FOUND :
+	"variable not found: ", 'exception data' ↲
+
+function oneB :
+	throw MY-ERROR with (exception data "words" 24)
+
+function twoB :
+	function oneB
+: MY-ERROR :
+	"I caught my error." ↲
+	"File name: ", 'exception file' ↲
+	"Line number: ", 'exception line' ↲
+	"Exception data: ", 'exception data' ↲
+	'exception data' string, " should be words" ↲
+	'exception data' int, " should be 24" ↲
+: VAR-NOT-FOUND :
+	"variable not found: ", 'exception data' ↲
+
+exception data 'string' 'int' :
+	create 'string', 'int'
+
+		getter
+			'string', 'int'
+
+function twoA
+↲
+function twoB

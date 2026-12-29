@@ -101,7 +101,7 @@ public class Block implements Expression {
                 exception.evaluate(context);
                 if (exception.isExceptionHandled(exFromJava)) {
                     // The exception handler has its own context with
-                    // file name, message and line number
+                    // file name, data and line number
                     return exception.execute();
                 }
             } // otherwise just throw from Java as usual

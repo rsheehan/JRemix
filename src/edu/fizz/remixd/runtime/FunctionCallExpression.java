@@ -112,7 +112,7 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
             String readable = routineName;
             readable = readable.replace("⫾", "()");
             String message = "'" + readable + "' does not exist or is a method with a null receiver";
-            throw new RemixdException(fileName, message, lineNumber, functionNotFound);
+            throw new RemixdException(fileName, lineNumber, functionNotFound, message);
         }
         Context functionContext = new Context(context, function.isTransparent());
         while (!library.equals(inCallLibStack.peek())) { // to enforce lexical scoping of functions in libraries
@@ -175,7 +175,7 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
                             }
                         }
                     } catch (ClassCastException ex) {
-                        throw new RemixdException(fileName, parameter.toString(), lineNumber, referenceParameterExpression);
+                        throw new RemixdException(fileName, lineNumber, referenceParameterExpression, parameter.toString());
                     }
                 }
             } else if (parameter instanceof SelfReference) { // passing a self reference of an object to a function
@@ -199,10 +199,10 @@ public class FunctionCallExpression extends FunctionName<Expression> implements 
         try {
             // add the lineNumber via an illegal variable name
             // variable names cannot include \t, \n or ↲
-            functionContext.variables.put(BuiltInFunctionsLibrary.line, lineNumber);
+            functionContext.variables.put(BuiltInFunctionsLibrary.LINE, lineNumber);
             result = routine.execute(functionContext);
         } catch (ClassCastException e) {
-            throw new RemixdException(fileName, e.getMessage(), lineNumber, functionNotFound);
+            throw new RemixdException(fileName, lineNumber, functionNotFound, e.getMessage());
         }
         if (result == null)
             result = RemixdNull.value();

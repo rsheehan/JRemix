@@ -1,23 +1,23 @@
-an exception 'file name' 'message' 'line number' :
-	create 'file name', 'message', 'line number'
+=an exception 'exception file' 'exception data' 'exception line' :
+	create 'exception file', 'exception data', 'exception line'
 		'type' : "Exception"
 		
 		getters
-			'file name', 'message', 'line number'
+			'exception file', 'exception data', 'exception line'
 
-a function not found exception 'file name' 'message' 'line number' :
-	extend an exception 'file name' 'message' 'line number'
+a function not found exception 'exception file' 'exception data' 'exception line' :
+	extend an exception 'exception file' 'exception data' 'exception line'
 		'type' : "Function not found"
 
-a variable not found exception 'file name' 'message' 'line number' :
-	extend an exception 'file name' 'message' 'line number'
+a variable not found exception 'exception file' 'exception data' 'exception line' :
+	extend an exception 'exception file' 'exception data' 'exception line'
 		'type' : "Variable not found"
 
-a binary expression exception 'file name' 'message' 'line number' :
-	extend an exception 'file name' 'message' 'line number'
+a binary expression exception 'exception file' 'exception data' 'exception line' :
+	extend an exception 'exception file' 'exception data' 'exception line'
 		'type' : "Binary expression failed"
 
-'exc' : a function not found exception "this.rem" "not found" 9
+='exc' : a function not found exception "this.rem" "not found" 9
 
 =
 Probably don't need this.

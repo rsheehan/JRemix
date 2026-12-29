@@ -11,7 +11,7 @@ import static edu.fizz.remixd.runtime.RemixdExceptionExpression.*;
 
 
 public class BuiltInFunctionsLibrary extends LibraryExpression {
-    public static String line = "\tlineNumber";
+    public static String LINE = "\tlineNumber";
 
     public BuiltInFunctionsLibrary() {
         constantTable.put("EXCEPTION", exception);
@@ -37,8 +37,29 @@ public class BuiltInFunctionsLibrary extends LibraryExpression {
         @Override
         public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
             String exceptionType = context.retrieve("exception", false).toString();
-            int lineNumber = (int) context.retrieve(line, false);
-            throw new RemixdException(RemixdPrepareRun.getFileName(), "User exception", lineNumber, exceptionType);
+            int lineNumber = (int) context.retrieve(LINE, false);
+            throw new RemixdException(RemixdPrepareRun.getFileName(), lineNumber, exceptionType, "User exception");
+        }
+    }
+
+    /** A function to throw an exception with data. */
+    public static final class ThrowWithDataFunction extends Function {
+        public ThrowWithDataFunction() {
+            super(
+                    List.of("throw ⫾ with ⫾"),
+                    List.of("exception", "exceptionInfo"),
+                    List.of(false, false),
+                    false,
+                    "Throw an exception of type 'exception' including 'exceptionInfo'."
+            );
+        }
+
+        @Override
+        public Object execute(Context context) throws ReturnException, InterruptedException, RemixdException {
+            String exceptionType = context.retrieve("exception", false).toString();
+            Object exceptionInfo = context.retrieve("exceptionInfo", false);
+            int lineNumber = (int) context.retrieve(LINE, false);
+            throw new RemixdException(RemixdPrepareRun.getFileName(), lineNumber, exceptionType, exceptionInfo);
         }
     }
 

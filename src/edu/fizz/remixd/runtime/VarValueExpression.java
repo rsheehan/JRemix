@@ -27,7 +27,7 @@ public class VarValueExpression implements Expression {
         try {
             value = context.retrieve(varName, false);
         } catch (RemixdException _) {
-            throw new RemixdException(fileName, varName, lineNumber, variableNotFound);
+            throw new RemixdException(fileName, lineNumber, variableNotFound, varName);
         }
         if (value == null)
             value = RemixdNull.value();

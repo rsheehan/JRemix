@@ -4,22 +4,22 @@
 Early testing of exception functions.
 =-
 dummy function 'param' :
-	'file name' : "No file name"
-	'message' : "and no message"
-	'line number' : 0
-	"original file name: ", 'file name' ↲
-	"original message: ", 'message' ↲
-	"original line number: ", 'line number' ↲
+	'exception file' : "No file name"
+	'exception data' : "and no message"
+	'exception line' : 0
+	"original file name: ", 'exception file' ↲
+	"original data: ", 'exception data' ↲
+	"original line number: ", 'exception line' ↲
 	↲
 	unknown function 'param'
 : FUNCTION-NOT-FOUND : ; some way of indicating the type
 	- the exception handler has its own context with variables
-	- 'file name', 'message', and 'line number'
+	- 'exception file', 'exception data', and 'exception line'
 	"Function not found exception" ↲
 	"============================" ↲
-	"file name: ", 'file name' ↲
-	"message: ", 'message' ↲
-	"line number: ", 'line number' ↲
+	"file name: ", 'exception file' ↲
+	"data: ", 'exception data' ↲
+	"line number: ", 'exception line' ↲
 	
 
 dummy function 2
@@ -28,6 +28,7 @@ error in here :
 	1 + true
 : BINARY-EXPRESSION :
 	"bad binary" ↲
+	'exception data' ↲
 
 error in here
 ↲

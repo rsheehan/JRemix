@@ -26,7 +26,7 @@ using LIB
 		"variable in named library using block"
 			'A' ; should not exist here
 		: VAR-NOT-FOUND :
-			'line number'
+			'exception line'
 		… expected 27
 	}
 ↲
@@ -41,7 +41,7 @@ test {
 	"variable at top-level"
 		'A'
 	: VAR-NOT-FOUND :
-		'message'
+		'exception data'
 	… expected "A"
 }
 ↲

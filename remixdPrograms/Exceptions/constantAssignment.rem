@@ -27,6 +27,6 @@ from the top-level or a library level.
 -do
 -	ABC : 3 
 -: CONSTANT-REASSIGNMENT :
--	'file name' ↲
--	'message' ↲
--	'line number' ↲
+-	'exception file' ↲
+-	'exception data' ↲
+-	'exception line' ↲

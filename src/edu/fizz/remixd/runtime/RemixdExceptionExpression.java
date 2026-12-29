@@ -19,10 +19,10 @@ public class RemixdExceptionExpression implements Expression {
     public static String binaryExpression = "Binary expression failed-Exception";
     public static String referenceParameterExpression = "Bad reference-Exception";
 
-    private static final String FILENAME = "file name";
-    private static final String MESSAGE = "message";
-    private static final String LINENUMBER= "line number";
-    private static final String[] EXCEPTION_DATA = {FILENAME, MESSAGE, LINENUMBER};
+    private static final String FILENAME = "exception file";
+    private static final String LINENUMBER = "exception line";
+    private static final String DATA = "exception data";
+    private static final String[] EXCEPTION_DATA = {FILENAME, LINENUMBER, DATA};
 
     /*
     Each Expression in the list is either a constant expression
@@ -37,8 +37,9 @@ public class RemixdExceptionExpression implements Expression {
     private List<String> exceptionNames;
     private Context exceptionContext;
     private String fileName;
-    private String message;
+//    private String message;
     private int lineNumber;
+    private Object exceptionInfo;
 
     public RemixdExceptionExpression(List<Expression> exceptionTypes, List<FieldAssignmentStatement> exceptionParams, Block exceptionBlock) {
         this.exceptionTypes = exceptionTypes;
@@ -76,8 +77,9 @@ public class RemixdExceptionExpression implements Expression {
         if (exception instanceof RemixdException remixdException &&
                 exceptionNames.contains(remixdException.getTypeOfException())) {
             fileName = remixdException.getFileName();
-            message = remixdException.getMessage();
+//            message = remixdException.getMessage();
             lineNumber = remixdException.getLineNumber();
+            exceptionInfo = remixdException.getExceptionInfo();
             return true;
         }
         return false;
@@ -87,8 +89,9 @@ public class RemixdExceptionExpression implements Expression {
         // could use stored fileName, message, lineNumber
         // add them to the context
         exceptionContext.assign(FILENAME, fileName);
-        exceptionContext.assign(MESSAGE, message);
+//        exceptionContext.assign(MESSAGE, message);
         exceptionContext.assign(LINENUMBER, lineNumber);
+        exceptionContext.assign(DATA, exceptionInfo);
         return exceptionBlock.evaluate(exceptionContext);
     }
 }
